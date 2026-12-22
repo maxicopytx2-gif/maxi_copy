@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark"><title>Maxicopy | Orçamentos</title>
+<style>
+:root{--brand:#f58220;--brand2:#ffcf32;--ink:#242127;--muted:#68676d;--bg:#f5f5f7;--line:#e5e4e9;--soft:#fff5e7;--dark:#221e25;--wine:#8e284c;--green:#257246;--red:#b62836;--radius:15px;--shadow:0 4px 22px #28202c08}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:15px/1.45 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink)}button,input,select,textarea{font:inherit}button{cursor:pointer}button:disabled{opacity:.45;cursor:not-allowed}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid #eea83c;outline-offset:2px}h1,h2,h3,p{margin:0}h1{font-size:30px;line-height:1.13;letter-spacing:-.04em}h2{font-size:19px;letter-spacing:-.02em}h3{font-size:16px}small,.small{font-size:13px;color:var(--muted)}strong,b{font-weight:700}.muted{color:var(--muted)}.r{text-align:right}.nowrap{white-space:nowrap}.logo{font-size:25px;font-weight:900;letter-spacing:-.06em;line-height:1}.logo b{color:var(--brand)}.logo-sub{font-size:10px;letter-spacing:.12em;font-weight:600;margin-top:6px;color:#b7b2bd}
+header{height:70px;position:sticky;top:0;z-index:10;background:var(--dark);color:white;display:flex;align-items:center;padding:0 25px;gap:22px;box-shadow:0 2px 10px #211b2420}header .brand{border:0;border-right:1px solid #4e4651;padding:0 24px 0 0;background:transparent;color:white;text-align:left}header .status{display:flex;gap:8px;align-items:center;margin-left:auto;font-size:12px;color:#d1cbd7}header .status i{width:8px;height:8px;border-radius:50%;background:#79d69c}header .status.error i{background:#ff8d67}header nav{display:flex;gap:5px}nav button{background:transparent;color:#c7c2c9;border:0;padding:11px 13px;border-radius:8px;font-size:14px;font-weight:600}nav button.active{background:#514652;color:#fff}nav button:hover{color:white}header .compact-new{background:#ffc52e;color:#28201e;border:0;font-weight:750;padding:11px 14px;border-radius:8px}.layout{max-width:1550px;margin:auto;display:grid;grid-template-columns:minmax(0,1fr) 365px;gap:22px;padding:27px 24px 40px;align-items:start}main{min-width:0}.cart{position:sticky;top:92px;display:flex;flex-direction:column;max-height:calc(100dvh - 106px);background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);min-width:0;overflow:hidden}.cart-head{padding:20px 19px 12px;border-bottom:1px solid var(--line)}.row{display:flex;align-items:center;gap:10px}.spread{justify-content:space-between}.wrap{flex-wrap:wrap}.grow{flex:1;min-width:0}.stack{display:flex;flex-direction:column;gap:12px}.field{display:grid;gap:5px;font-size:13px;font-weight:650;color:#4c4950}.field input,.field select,.field textarea,input.text,select.text,textarea.text{width:100%;min-width:0;border:1px solid #d9d8df;background:var(--card);border-radius:9px;padding:9px 11px;color:var(--ink);font-size:14px}.field textarea{resize:vertical;min-height:64px}.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.btn{border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink);font-weight:650;padding:9px 13px;line-height:1.25;display:inline-flex;align-items:center;justify-content:center;gap:7px}.btn:hover:not(:disabled){background:light-dark(#f3f2f5,color-mix(in srgb,#f3f2f5 9%,#2b2930))}.btn.primary{background:var(--brand);border-color:var(--brand);color:#2b180e;font-weight:800}.btn.primary:hover:not(:disabled){background:#ed7414}.btn.dark{background:var(--dark);color:white;border-color:var(--dark)}.btn.ghost{background:transparent;border-color:transparent;color:var(--muted)}.btn.danger{color:var(--red);border-color:#f2d5d8}.btn.sm{font-size:13px;padding:7px 10px}.button-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.full{width:100%}.chip{border:1px solid var(--line);border-radius:8px;background:var(--card);padding:7px 11px;color:#55515a;font-size:13px;white-space:nowrap;font-weight:600}.chip.on{background:var(--dark);border-color:var(--dark);color:white}.chip:hover{border-color:var(--brand)}.titleline{margin-bottom:18px}.searchpanel{background:linear-gradient(108deg,#ffb630,#ffce3d 70%,#ffdc77);border:1px solid #f0b72e;border-radius:var(--radius);padding:20px;margin-bottom:20px;box-shadow:var(--shadow)}.searchline{display:flex;gap:9px;align-items:center;background:var(--card);border:1px solid #eedcad;border-radius:11px;padding:7px 11px;box-shadow:0 4px 12px #a16b1510;margin:12px 0 8px}.searchline input{border:0;outline:none!important;min-width:0;width:100%;font-size:18px;padding:9px 0;color:var(--ink)}.searchline button{border:0;background:var(--card);color:var(--muted);font-size:24px;padding:0 6px}.example{color:#583b18;font-size:13px}.filterbar{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:19px}.section-head{display:flex;gap:10px;align-items:center;justify-content:space-between;margin:3px 0 11px}.section-head .small{white-space:nowrap}.list{display:flex;flex-direction:column;gap:9px}.result{border:1px solid var(--line);background:var(--card);border-radius:12px;box-shadow:var(--shadow);display:grid;grid-template-columns:minmax(0,1fr) minmax(110px,auto) auto;align-items:center;gap:15px;padding:14px 16px}.result:hover{border-color:#f2b65d}.result h3{font-weight:720;line-height:1.26}.result .option{font-size:14px;color:#514e55;margin-top:3px}.result .amount{text-align:right;font-size:21px;font-weight:800;white-space:nowrap;letter-spacing:-.04em}.result .amount.pending{font-size:14px;color:var(--wine);letter-spacing:0}.price-sub{font-size:12px;color:var(--muted);text-align:right}.icon-btn{background:none;border:0;padding:5px;color:#8a828b;font-size:19px;line-height:1}.icon-btn.faved{color:#de9b13}.badge{display:inline-flex;align-items:center;border-radius:5px;padding:3px 7px;font-size:12px;font-weight:650;background:light-dark(#f1f0f3,color-mix(in srgb,#f1f0f3 9%,#2b2930));color:#686371;line-height:1.2}.badge.warn{background:light-dark(#fce8cb,color-mix(in srgb,#fce8cb 9%,#2b2930));color:#854511}.badge.good{background:light-dark(#e4f4e9,color-mix(in srgb,#e4f4e9 9%,#2b2930));color:#257246}.badge.red{background:light-dark(#fae3e5,color-mix(in srgb,#fae3e5 9%,#2b2930));color:#a72b37}.banner{background:light-dark(#fff7e9,color-mix(in srgb,#fff7e9 9%,#2b2930));border:1px solid #f0d5a6;color:#78511b;border-radius:10px;padding:12px 14px;font-size:14px}.banner.err{background:light-dark(#fff1f2,color-mix(in srgb,#fff1f2 9%,#2b2930));border-color:#ecc9ce;color:#a42b3b}.info{background:light-dark(#f2f4fa,color-mix(in srgb,#f2f4fa 9%,#2b2930));border:1px solid #e2e6f3;color:#4b5573;border-radius:10px;padding:12px 14px;font-size:14px}.empty{background:var(--card);border:1px dashed #d9d7df;border-radius:12px;padding:35px 16px;text-align:center;color:var(--muted)}.empty strong{color:var(--ink);display:block;margin-bottom:5px}.cart-body{padding:0 17px;overflow:auto;flex:1;min-height:100px;max-height:42vh}.cart-empty{text-align:center;padding:30px 10px;color:var(--muted);font-size:14px}.cart-empty .bag{font-size:27px;margin-bottom:8px}.cart-item{border-bottom:1px solid var(--line);padding:14px 0}.cart-item:last-child{border-bottom:0}.cart-item h3{font-size:14px}.cart-item .option{font-size:13px;color:var(--muted);margin:3px 0 7px;overflow-wrap:anywhere}.cart-item .change{display:flex;gap:6px;margin-top:8px;align-items:center}.cart-item .change button{font-size:12px;padding:2px 0;color:#675e6a;background:none;border:0;text-decoration:underline}.cart-item .change .del{margin-left:auto;color:var(--red)}.cart-foot{padding:16px 18px;background:var(--card);border-top:1px solid var(--line)}.totals{display:grid;gap:5px;margin:12px 0}.summaryline{display:flex;justify-content:space-between;color:#5d5961;font-size:14px}.total{display:flex;justify-content:space-between;align-items:center;margin:8px 0 13px;border-top:1px solid var(--line);padding-top:12px}.total label{font-weight:650}.total b{font-size:29px;letter-spacing:-.05em;color:var(--ink)}.box{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:19px;box-shadow:var(--shadow)}.panel{max-width:1200px;margin:auto;padding:27px 24px 40px}.admin-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin:0 0 18px}.admin-card h2{font-size:17px;margin-bottom:5px}.admin-card p{font-size:14px;color:var(--muted);margin-bottom:13px}.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:12px;background:var(--card)}table{width:100%;border-collapse:collapse;text-align:left;font-size:14px}td,th{padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:middle}th{background:light-dark(#f7f7f9,color-mix(in srgb,#f7f7f9 9%,#2b2930));color:#625e66;font-size:13px;font-weight:650;white-space:nowrap}tr:last-child td{border-bottom:0}td .field{min-width:120px}td input{min-width:80px}dialog{padding:0;border:1px solid #dcd9df;border-radius:17px;box-shadow:0 22px 80px #211b2440;max-width:min(94vw,720px);width:100%;max-height:91dvh;overflow:auto;color:var(--ink)}dialog::backdrop{background:#18141e80;backdrop-filter:blur(2px)}.modal-top{display:flex;justify-content:space-between;align-items:flex-start;padding:20px 22px;border-bottom:1px solid var(--line);gap:12px}.modal-top h2{font-size:22px}.modal-body{padding:20px 22px;display:grid;gap:15px}.modal-foot{padding:15px 22px;border-top:1px solid var(--line);display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;position:sticky;bottom:0;background:var(--card);z-index:1}.quote-preview{background:light-dark(#fff5e4,color-mix(in srgb,#fff5e4 9%,#2b2930));border:1px solid #f4dfbf;border-radius:11px;padding:15px;display:flex;justify-content:space-between;gap:12px;align-items:center}.quote-preview b{font-size:27px;letter-spacing:-.04em}.choices{display:grid;gap:7px}.choices label{display:flex;gap:8px;align-items:center;font-size:14px}.choices input{accent-color:#e88420}.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#26212c;color:white;box-shadow:0 4px 20px #0003;border-radius:10px;padding:12px 19px;max-width:90vw;z-index:1000;font-size:14px}.toast[hidden], [hidden]{display:none!important}.mobile-cart{display:none}.footnote{padding:15px 0;color:var(--muted);font-size:12px}#printout{display:none}.area-cols{display:grid;grid-template-columns:1fr 1fr .85fr;gap:9px}
+@media(max-width:1050px){.layout{grid-template-columns:minmax(0,1fr) 315px;gap:13px;padding:20px 13px}.result{grid-template-columns:minmax(0,1fr) auto;padding:12px;gap:8px}.result .result-actions{grid-column:1/-1;justify-content:flex-end}.cart-head,.cart-foot{padding:15px 12px}.cart-body{padding:0 12px}}
+@media(max-width:790px){header{height:auto;min-height:64px;padding:12px 13px;gap:10px;flex-wrap:wrap}header .brand{padding-right:10px;border:0}header .status{font-size:11px}header nav{order:3;width:100%;overflow:auto}nav button{padding:8px 11px}header .compact-new{display:none}.layout{grid-template-columns:1fr;padding:18px 12px 92px}.cart{display:none}.cart.mobile-open{display:flex;position:fixed;inset:0;top:0;z-index:30;max-height:none;border-radius:0}.cart.mobile-open .cart-body{max-height:none}.mobile-cart{position:fixed;left:12px;right:12px;bottom:12px;z-index:20;display:flex;justify-content:space-between;box-shadow:0 4px 15px #211e2230;padding:13px 16px}.admin-grid{grid-template-columns:1fr}.panel{padding:18px 12px 38px}.cart-close{display:inline-flex!important}.titleline h1{font-size:25px}.searchpanel{padding:15px}.searchline input{font-size:16px}.result h3{font-size:15px}dialog{max-width:calc(100vw - 14px);max-height:96dvh}.modal-body,.modal-top,.modal-foot{padding:14px}.cols{gap:8px}.result .amount{font-size:19px}}
+.cart-close{display:none}.navitem{display:flex;gap:6px;align-items:center}
+@media print{header,#app,#notify,#modal{display:none!important}#printout{display:block!important;color:#151515;background:var(--card);padding:0}body{margin:0;background:var(--card);font:12pt/1.4 Arial} @page{size:A4;margin:16mm}#printout h1{font-size:26pt}#printout table{font-size:10pt}#printout td,#printout th{padding:8px 4px}#printout tr{break-inside:avoid}#printout thead{display:table-header-group}#printout .print-head{border-bottom:3px solid #f58220;padding-bottom:15px;margin-bottom:15px}}
+</style>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap');
+:root{color-scheme:light;--brand:#f57c16;--brand2:#ffc928;--ink:#26272b;--muted:#65676e;--bg:#f7f7f8;--card:#fff;--line:#e4e4e8;--dark:#222327;--radius:14px;--shadow:0 8px 24px #1d1e2210;--w:240px}
+:root[data-theme=dark]{color-scheme:dark;--ink:#f3f2ef;--muted:#b0b0b7;--bg:#18191c;--card:#232428;--line:#38393f;--dark:#111215}
+body{font-family:Manrope,system-ui,sans-serif;padding-left:var(--w);transition:padding .2s}
+input,select,textarea{background:var(--card);color:var(--ink)}
+header{position:fixed;inset:0 auto 0 0;width:var(--w);height:auto;flex-direction:column;align-items:stretch;padding:20px 12px;gap:14px;overflow:auto;transition:width .2s}
+header .brand{border:0;padding:0 8px}header{flex-wrap:nowrap}header nav{display:flex!important;flex-direction:column;order:0;width:auto;overflow:visible}header nav button{display:flex;gap:12px;align-items:center;text-align:left;padding:11px 12px;border-radius:10px;white-space:nowrap}
+header nav button.active{background:var(--brand);color:#201508}header .status{margin:auto 0 0}
+nav svg,.tool svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tool{display:flex;gap:10px;background:none;border:0;color:#c9c8cc;padding:8px 12px}
+body.mini{--w:72px}.mini header .brand,.mini header span,.mini .compact-new{display:none}
+.searchpanel{border-top:4px solid var(--brand2);box-shadow:var(--shadow)}#search{font-size:18px}
+.page{max-width:1100px;margin:auto;padding:28px 20px;display:grid;gap:18px}
+.kpis,.cols{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.box{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}.kpis b{display:block;font-size:32px}.kpis .box:first-child{background:var(--brand2);color:#261d05}
+.row{display:flex;justify-content:space-between;gap:10px;width:100%;padding:11px 0;border:0;border-top:1px solid var(--line);background:none;color:inherit;text-align:left}
+@media(max-width:760px){body{--w:64px}header{padding:12px 8px}header .brand,header span,header .compact-new{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{body{padding:0}}
+</style></head>
+<body>
+<header><button class="brand" data-action="nav" data-view="search" aria-label="Início Maxicopy"><div class="logo">MAXI<b>COPY</b></div><div class="logo-sub">SOLUÇÕES DIGITAIS</div></button>
+<nav aria-label="Navegação"><button data-action="nav" data-view="search" class="active">⌕ Consultar</button><button data-action="nav" data-view="history">Histórico</button><button data-action="nav" data-view="admin">Tabela de preços</button></nav><div class="status" id="storage-status"><i></i><span>Dados neste navegador</span></div><button class="compact-new" data-action="new">＋ Novo orçamento</button></header>
+<div id="app"></div><dialog id="modal"></dialog><div class="toast" role="status" id="notify" hidden></div><div id="printout"></div>
+<script id="catalog" type="application/json">{"cats":["Balcão","Comunicação Visual","Plotter","Laser","DTF UV","DTF Têxtil","Personalizados","Gráfica"],"prods":[{"id":"p1","n":"Taça Gim – Cores","c":"Personalizados","t":"tier","v":["1 lado","2 lados"],"tiers":[[1,15.5,20.5],[3,11.5,14.5],[7,10.5,13],[13,9.5,11.5],[50,8.5,10.5]],"d":"Personalização por unidade, 1 ou 2 lados (faixas: 01-02, 03-06, 07-12, 13-49, 50+)"},{"id":"p2","n":"Taça Gim – Cores Bordas Metalizadas","c":"Personalizados","t":"tier","v":["1 lado","2 lados"],"tiers":[[1,19.5,24.5],[3,15.5,18.5],[7,14.5,17],[13,13.5,15.5],[50,12.5,14]],"d":"Personalização por unidade, 1 ou 2 lados (faixas: 01-02, 03-06, 07-12, 13-49, 50+)"},{"id":"p3","n":"Taça Gim – Cores Cintilantes","c":"Personalizados","t":"tier","v":["1 lado","2 lados"],"tiers":[[1,17,22],[3,13,16],[7,12,14.5],[13,11,13],[50,10,11.5]],"d":"Personalização por unidade, 1 ou 2 lados (faixas: 01-02, 03-06, 07-12, 13-49, 50+)"},{"id":"p4","n":"Taça Gim – Degradê","c":"Personalizados","t":"tier","v":["1 lado","2 lados"],"tiers":[[1,17.6,22.6],[3,13.6,16.6],[7,12.6,15],[13,11.6,13.6],[50,10.6,12]],"d":"Personalização por unidade, 1 ou 2 lados (faixas: 01-02, 03-06, 07-12, 13-49, 50+)"},{"id":"p5","n":"Taça Gim – Degradê Bordas Metalizadas","c":"Personalizados","t":"tier","v":["1 lado","2 lados"],"tiers":[[1,22,27],[3,18,21],[7,17,19.5],[13,16,18],[50,15,16.5]],"d":"Personalização por unidade, 1 ou 2 lados (faixas: 01-02, 03-06, 07-12, 13-49, 50+)"},{"id":"p6","n":"Taça Gim – Bicolor","c":"Personalizados","t":"tier","v":["1 lado","2 lados"],"tiers":[[1,18,23],[3,14,17],[7,13,15.5],[13,12,14],[50,11,12.5]],"d":"Personalização por unidade, 1 ou 2 lados (faixas: 01-02, 03-06, 07-12, 13-49, 50+)"},{"id":"p7","n":"Caneca Acrílica – 300ml Cores","c":"Personalizados","t":"tier","v":["1 lado","2 lados"],"tiers":[[1,13,18],[3,9,12],[7,8,10.5],[13,7,9],[50,6,7.5]],"d":"Personalização por unidade, 1 ou 2 lados (faixas: 01-02, 03-06, 07-12, 13-49, 50+)","mat":"Acrílico","k":"copo"},{"id":"p8","n":"Caneca Acrílica – 450ml Cores","c":"Personalizados","t":"tier","v":["1 lado","2 lados"],"tiers":[[1,14.6,19.6],[3,10.6,13.6],[7,9.6,12],[13,8.6,10.6],[50,7.6,9]],"d":"Personalização por unidade, 1 ou 2 lados (faixas: 01-02, 03-06, 07-12, 13-49, 50+)","mat":"Acrílico","k":"copo"},{"id":"p9","n":"Caneca Acrílica – 450ml Degradê","c":"Personalizados","t":"tier","v":["1 lado","2 lados"],"tiers":[[1,16.6,21.6],[3,12.6,15.6],[7,11.6,14],[13,10.6,12.6],[50,9.6,11]],"d":"Personalização por unidade, 1 ou 2 lados (faixas: 01-02, 03-06, 07-12, 13-49, 50+)","mat":"Acrílico","k":"copo"},{"id":"p10","n":"Caneca Acrílica – 450ml Bicolor","c":"Personalizados","t":"tier","v":["1 lado","2 lados"],"tiers":[[1,17,22],[3,13,16],[7,12,14.5],[13,11,13],[50,10,11.5]],"d":"Personalização por unidade, 1 ou 2 lados (faixas: 01-02, 03-06, 07-12, 13-49, 50+)","mat":"Acrílico","k":"copo"},{"id":"p11","n":"Caneca Acrílica – 400ml Slim Cores","c":"Personalizados","t":"tier","v":["1 lado","2 lados"],"tiers":[[1,14.4,19.4],[3,10.4,13.4],[7,9.4,12],[13,8.4,10.4],[50,7.4,9]],"d":"Personalização por unidade, 1 ou 2 lados (faixas: 01-02, 03-06, 07-12, 13-49, 50+)","mat":"Acrílico","k":"copo"},{"id":"p12","n":"Caneca Acrílica – 400ml Slim Degradê e Bicolor","c":"Personalizados","t":"tier","v":["1 lado","2 lados"],"tiers":[[1,17,22],[3,13,16],[7,12,14.5],[13,11,13],[50,10,11.5]],"d":"Personalização por unidade, 1 ou 2 lados (faixas: 01-02, 03-06, 07-12, 13-49, 50+)","mat":"Acrílico","k":"copo"},{"id":"p13","n":"Taça Vinho – Cores","c":"Personalizados","t":"tier","v":["1 lado","2 lados"],"tiers":[[1,14.4,19.4],[3,10.4,13.4],[7,9.4,12],[13,8.4,10.4],[50,7.4,9]],"d":"Personalização por unidade, 1 ou 2 lados (faixas: 01-02, 03-06, 07-12, 13-49, 50+)"},{"id":"p14","n":"Taça Vinho – Cores Bordas Metalizadas","c":"Personalizados","t":"tier","v":["1 lado","2 lados"],"tiers":[[1,17,22],[3,13,16],[7,12,14.5],[13,11,13],[50,10,11.5]],"d":"Personalização por unidade, 1 ou 2 lados (faixas: 01-02, 03-06, 07-12, 13-49, 50+)"},{"id":"p15","n":"Copo Twister – Cores c/ tampa e canudo","c":"Personalizados","t":"tier","v":["1 lado","2 lados"],"tiers":[[1,14.6,19.6],[3,10.6,13.6],[7,9.6,12],[13,8.6,10.6],[50,7.6,9]],"d":"Personalização por unidade, 1 ou 2 lados (faixas: 01-02, 03-06, 07-12, 13-49, 50+)"},{"id":"p16","n":"Copo Twister – Degradê","c":"Personalizados","t":"tier","v":["1 lado","2 lados"],"tiers":[[1,16,21],[3,12,15],[7,11,13.5],[13,10,12],[50,9,10.5]],"d":"Personalização por unidade, 1 ou 2 lados (faixas: 01-02, 03-06, 07-12, 13-49, 50+)"},{"id":"p17","n":"Garrafa Acqua Bio – Cores c/ tampa e canudo","c":"Personalizados","t":"tier","v":["1 lado","2 lados"],"tiers":[[1,25,30],[3,21,24],[7,20,22.5],[13,19,21],[50,18,19.5]],"d":"Personalização por unidade, 1 ou 2 lados (faixas: 01-02, 03-06, 07-12, 13-49, 50+)"},{"id":"p18","n":"Garrafa Acqua Bio – Degradê","c":"Personalizados","t":"tier","v":["1 lado","2 lados"],"tiers":[[1,25,30],[3,21,24],[7,20,22.5],[13,19,21],[50,18,19.5]],"d":"Personalização por unidade, 1 ou 2 lados (faixas: 01-02, 03-06, 07-12, 13-49, 50+)"},{"id":"p19","n":"Garrafa Acqua Bio – Bicolor","c":"Personalizados","t":"tier","v":["1 lado","2 lados"],"tiers":[[1,26,31],[3,22,25],[7,21,23.5],[13,20,22],[50,19,20.5]],"d":"Personalização por unidade, 1 ou 2 lados (faixas: 01-02, 03-06, 07-12, 13-49, 50+)"},{"id":"p20","n":"Copo Tulipa – Cores","c":"Personalizados","t":"tier","v":["1 lado","2 lados"],"tiers":[[1,15,20],[3,11,16],[7,10,12.5],[13,9,11],[50,8,9.5]],"d":"Personalização por unidade, 1 ou 2 lados (faixas: 01-02, 03-06, 07-12, 13-49, 50+)"},{"id":"p21","n":"Long Drink – Cores","c":"Personalizados","t":"tier","v":["1 lado","2 lados"],"tiers":[[1,12.5,17.5],[3,8.5,11.5],[7,7.5,10],[13,6.5,8.5],[50,5.5,7]],"d":"Personalização por unidade, 1 ou 2 lados (faixas: 01-02, 03-06, 07-12, 13-49, 50+)"},{"id":"p22","n":"Long Drink – Cores Bordas Metalizadas","c":"Personalizados","t":"tier","v":["1 lado","2 lados"],"tiers":[[1,14,19],[3,10,13],[7,9,11.5],[13,8,10],[50,7,8.5]],"d":"Personalização por unidade, 1 ou 2 lados (faixas: 01-02, 03-06, 07-12, 13-49, 50+)"},{"id":"p23","n":"Long Drink – Bicolor","c":"Personalizados","t":"tier","v":["1 lado","2 lados"],"tiers":[[1,14.6,19.6],[3,10.6,13.6],[7,9.6,12],[13,8.6,10.6],[50,7.6,9]],"d":"Personalização por unidade, 1 ou 2 lados (faixas: 01-02, 03-06, 07-12, 13-49, 50+)"},{"id":"p24","n":"Long Drink – Degradê","c":"Personalizados","t":"tier","v":["1 lado","2 lados"],"tiers":[[1,14.6,19.6],[3,10.6,13.6],[7,9.6,12],[13,8.6,10.6],[50,7.6,9]],"d":"Personalização por unidade, 1 ou 2 lados (faixas: 01-02, 03-06, 07-12, 13-49, 50+)"},{"id":"p25","n":"Long Drink – Metalizado","c":"Personalizados","t":"tier","v":["1 lado","2 lados"],"tiers":[[1,15.5,20.5],[3,11.5,14.5],[7,10.5,13],[13,9.5,11.5],[50,8.5,10.5]],"d":"Personalização por unidade, 1 ou 2 lados (faixas: 01-02, 03-06, 07-12, 13-49, 50+)"},{"id":"p26","n":"Long Drink – Glitter","c":"Personalizados","t":"tier","v":["1 lado","2 lados"],"tiers":[[1,13,18],[3,9,12],[7,8,10.5],[13,7,9],[50,6,7.5]],"d":"Personalização por unidade, 1 ou 2 lados (faixas: 01-02, 03-06, 07-12, 13-49, 50+)"},{"id":"p27","n":"Taça Champagne – Cores","c":"Personalizados","t":"tier","v":["1 lado","2 lados"],"tiers":[[1,14,19],[3,10,13],[7,9,11.5],[13,8,10],[50,7,8.5]],"d":"Personalização por unidade, 1 ou 2 lados (faixas: 01-02, 03-06, 07-12, 13-49, 50+)"},{"id":"p28","n":"Taça Champagne – Cores Bordas Metalizadas","c":"Personalizados","t":"tier","v":["1 lado","2 lados"],"tiers":[[1,15.5,20.5],[3,11.5,14.5],[7,10.5,13],[13,9.5,11.5],[50,8.5,10.5]],"d":"Personalização por unidade, 1 ou 2 lados (faixas: 01-02, 03-06, 07-12, 13-49, 50+)"},{"id":"p29","n":"Taça Champagne – Bicolor","c":"Personalizados","t":"tier","v":["1 lado","2 lados"],"tiers":[[1,17,22],[3,13,16],[7,12,14.5],[13,11,13],[50,10,11.5]],"d":"Personalização por unidade, 1 ou 2 lados (faixas: 01-02, 03-06, 07-12, 13-49, 50+)"},{"id":"p30","n":"Taça Champagne – Degradê","c":"Personalizados","t":"tier","v":["1 lado","2 lados"],"tiers":[[1,17,22],[3,13,16],[7,12,14.5],[13,11,13],[50,10,11.5]],"d":"Personalização por unidade, 1 ou 2 lados (faixas: 01-02, 03-06, 07-12, 13-49, 50+)"},{"id":"p31","n":"Taça Champagne – Degradê Bordas Metalizadas","c":"Personalizados","t":"tier","v":["1 lado","2 lados"],"tiers":[[1,18,23],[3,14,17],[7,13,15.5],[13,12,14],[50,11,12.5]],"d":"Personalização por unidade, 1 ou 2 lados (faixas: 01-02, 03-06, 07-12, 13-49, 50+)"},{"id":"p32","n":"Prensar – copos do cliente","c":"Personalizados","t":"tier","v":["1 lado","2 lados"],"tiers":[[1,10,15],[3,6,9],[7,5,7.5],[13,4,6],[50,3,4.5]],"d":"Valor para prensar copos trazidos pelo cliente (1 ou 2 lados)","k":"prensa"},{"id":"p33","n":"Troféu em MDF","c":"Laser","t":"fixed","opts":[["20cm – Simples",25],["20cm – Premium",35],["20cm – Gold",40],["25cm – Simples",30],["25cm – Premium",40],["25cm – Gold",55],["30cm – Simples",38],["30cm – Premium",55],["30cm – Gold",70],["40cm – Simples",55],["40cm – Premium",75],["40cm – Gold",95],["50cm – Simples",80],["50cm – Premium",110],["50cm – Gold",145],["60cm – Simples",120],["60cm – Premium",160],["60cm – Gold",210],["80cm – Simples",190],["80cm – Premium",250],["80cm – Gold",320]],"mat":"MDF","d":"Corpo MDF 3mm, base MDF 6mm, corte laser CO2, adesivo. Simples: sem acrílico • Premium: camadas e detalhes • Gold: com aplique em acrílico","obs":"Acima de 10 unidades tem desconto: consultar o Nilton.","k":"trofeu"},{"id":"p34","n":"Troféu em Acrílico até 3mm","c":"Laser","t":"fixed","opts":[["20cm – Simples",35],["20cm – Premium",50],["20cm – Luxo",65],["25cm – Simples",45],["25cm – Premium",65],["25cm – Luxo",85],["30cm – Simples",60],["30cm – Premium",85],["30cm – Luxo",110],["40cm – Simples",85],["40cm – Premium",120],["40cm – Luxo",160],["50cm – Simples",120],["50cm – Premium",170],["50cm – Luxo",230],["60cm – Simples",170],["60cm – Premium",240],["60cm – Luxo",320],["80cm – Simples",280],["80cm – Premium",380],["80cm – Luxo",520]],"mat":"Acrílico","d":"Base em acrílico, corte laser CO2, gravação laser ou adesivo. Simples: gravação ou adesivo • Premium: camadas/detalhes • Luxo: espelhado/multilayer","obs":"Acima de 10 unidades tem desconto: consultar o Nilton.","prazo":"Varia conforme a quantidade","k":"trofeu"},{"id":"p35","n":"Totem Personalizado","c":"Comunicação Visual","t":"fixed","opts":[["30cm – PS 2mm",29.9],["30cm – MDF 6mm",39.9],["50cm – PS 2mm",49.9],["50cm – MDF 6mm",69.9],["80cm – PS 2mm",89.9],["80cm – MDF 6mm",119.9],["1 metro – PS 2mm",149.9],["1 metro – MDF 6mm",189.9],["1,20m – PS 2mm",179.9],["1,20m – MDF 6mm",239.9],["1,50m – PS 2mm",249.9],["1,50m – MDF 6mm",329.9],["2 metros – PS 2mm",379.9],["2 metros – MDF 6mm",499.9]],"d":"Impressão em adesivo de alta qualidade, recorte em Router CNC, base de encaixe inclusa. PS 2mm: leve e econômico • MDF 6mm: mais resistente e premium"},{"id":"p36","n":"Luminoso Dupla Face (redondo)","c":"Comunicação Visual","t":"fixed","opts":[["35cm – Sem iluminação",550],["35cm – Com iluminação",750],["50cm – Sem iluminação",700],["50cm – Com iluminação",950],["80cm – Sem iluminação",1400],["80cm – Com iluminação",1700],["90cm – Sem iluminação",1650],["90cm – Com iluminação",2100]],"d":"Diâmetro. Iluminação LED, comunicação dos dois lados. Preços promocionais","k":"led placa"},{"id":"p37","n":"Adesivo Vinil com Corte (pacotes)","c":"Plotter","t":"fixed","opts":[["3x3cm – 100 un",34.9],["3x3cm – 200 un",49.9],["3x3cm – 300 un",66.9],["3x3cm – 400 un",83.9],["3x3cm – 500 un",98.9],["4x4cm – 100 un",39.9],["4x4cm – 200 un",54.9],["4x4cm – 300 un",72.9],["4x4cm – 400 un",88.9],["4x4cm – 500 un",103.9],["5x5cm – 100 un",44.9],["5x5cm – 200 un",74.9],["5x5cm – 300 un",105.9],["5x5cm – 400 un",133.9],["5x5cm – 500 un",159.9],["6x6cm – 100 un",66.9],["6x6cm – 200 un",110.9],["6x6cm – 300 un",155.9],["6x6cm – 400 un",199.9],["6x6cm – 500 un",239.9],["7x7cm – 100 un",74.9],["7x7cm – 200 un",121.9],["7x7cm – 300 un",188.9],["7x7cm – 400 un",254.9],["7x7cm – 500 un",319.9]],"mat":"Vinil","d":"Valor do pacote. Quantidade = nº de pacotes","un":"pacote","obs":"Pedido mínimo de adesivos: R$ 25,00"},{"id":"p38","n":"Adesivo Vinil por m² (acima de 8x8cm)","c":"Plotter","t":"m2","opts":[["Vinil sem recorte",100],["Vinil com recorte",120]],"min":25,"mat":"Vinil","d":"Tamanhos acima de 8x8cm, valor pelo m²","obs":"Pedido mínimo de adesivos: R$ 25,00. Tabela não cobre 7x7 a 8x8cm: conferir."},{"id":"p39","n":"Banner (tamanhos fixos)","c":"Plotter","t":"fixed","opts":[["50x70cm – Arquivo pronto p/ impressão",54.9],["50x70cm – Com acabamento + montagem de arte",74.9],["60x90cm – Arquivo pronto p/ impressão",74.9],["60x90cm – Com acabamento + montagem de arte",94.9],["70x100cm – Arquivo pronto p/ impressão",89.9],["70x100cm – Com acabamento + montagem de arte",109.9],["70x160cm – Arquivo pronto p/ impressão",129.9],["70x160cm – Com acabamento + montagem de arte",149.9],["90x120cm – Arquivo pronto p/ impressão",129.9],["90x120cm – Com acabamento + montagem de arte",149.9],["100x150cm – Arquivo pronto p/ impressão",169.9],["100x150cm – Com acabamento + montagem de arte",189.9]],"d":"Banner/lona: preço para venda","k":"lona"},{"id":"p40","n":"Impressão em Lona por m²","c":"Plotter","t":"m2","opts":[["Lona",100]],"thr":[1,100,120],"d":"R$ 100,00 por m² acima de 1m² • R$ 120,00 por m² abaixo de 1m²","k":"banner"},{"id":"p41","n":"Acabamento de banner (bastão)","c":"Plotter","t":"fixed","opts":[["Bastão",20]],"k":"banner","d":""},{"id":"p42","n":"Montagem de arte (banner)","c":"Plotter","t":"fixed","opts":[["A partir de",20]],"obs":"Valor \"a partir de\" R$ 20,00 — conferir valor final","k":"arte banner","d":""},{"id":"p43","n":"MDF Cru 3mm por m²","c":"Laser","t":"m2","opts":[["MDF cru 3mm",400]],"mat":"MDF","pct":["MDF 6mm (+20%)",20]},{"id":"p44","n":"MDF Black 3mm por m²","c":"Laser","t":"m2","opts":[["MDF Black",500]],"mat":"MDF","pct":["MDF 6mm (+20%)",20],"obs":"Na tabela o título do MDF Black aparece como \"MDF CRU 3 MM\": conferir"},{"id":"p45","n":"MDF Cru 3mm – Nome ou Frase","c":"Laser","t":"fixed","opts":[["Largura 5cm",5],["Largura 10cm",10],["Largura 15cm",15],["Largura 20cm",20],["Largura 25cm",25],["Largura 30cm",30],["Largura 40cm",40]],"mat":"MDF","pct":["MDF 6mm (+20%)",20],"d":"Nome ou frase recortado, preço por largura"},{"id":"p46","n":"MDF Black 3mm – Nome ou Frase","c":"Laser","t":"fixed","opts":[["Largura 5cm",10],["Largura 10cm",15],["Largura 15cm",20],["Largura 20cm",25],["Largura 25cm",30],["Largura 30cm",35],["Largura 40cm",45]],"mat":"MDF","pct":["MDF 6mm (+20%)",20],"d":"Nome ou frase recortado, preço por largura"},{"id":"p47","n":"Acrílico (serviço) por m²","c":"Laser","t":"m2","opts":[["Espelhado",900],["Leitoso",950],["Cristal",700]],"mat":"Acrílico","obs":"Até 3mm. Acima disso, consultar a gerência."},{"id":"p48","n":"PS adesivado c/ laminação por m²","c":"Comunicação Visual","t":"m2","opts":[["PS 1mm só frente",400],["PS 1mm frente e verso",500],["PS 2mm só frente",450],["PS 2mm frente e verso",550],["PS 3mm frente e verso (1ª linha da tabela)",600],["PS 3mm frente e verso (2ª linha da tabela)",650]],"mat":"PS / PVC adesivado","obs":"A tabela repete \"Ps 3mm frente e verso\" com 600 e 650: conferir"},{"id":"p49","n":"PVC Expandido por m²","c":"Comunicação Visual","t":"m2","opts":[["5mm",550],["10mm",750],["15mm",900],["20mm",1100]],"mat":"PVC expandido"},{"id":"p50","n":"ACM por m²","c":"Comunicação Visual","t":"m2","opts":[["ACM cru (só recorte de letras)",450],["ACM com adesivo",500],["Fachada ACM completa",1200],["ACM com LED",1500]],"mat":"ACM"},{"id":"p51","n":"Caneta Personalizada Metal Touch","c":"Personalizados","t":"tier","v":null,"tiers":[[1,13.9],[6,12.9],[11,11.9],[21,10.9],[51,9.9],[101,9.5]],"d":"Valor cada","obs":"Sempre confirmar com Nilton pedidos acima de 100 unidades ou condições especiais."},{"id":"p52","n":"Caneta Personalizada Plástica (DTF UV ou transfer)","c":"Personalizados","t":"tier","v":null,"tiers":[[10,5.9],[20,4.9],[50,3.9],[100,3.2],[300,2.9]],"d":"Arte simples inclusa. Pedido mínimo 10 unidades","minq":10,"prazo":"3 a 5 dias úteis","obs":"Sempre confirmar disponibilidade das cores antes de fechar."},{"id":"p53","n":"Chaveiro Abridor Pé de Galinha","c":"Laser","t":"tier","v":null,"tiers":[[1,7.9],[10,6.9],[20,5.9],[30,4.9],[50,4.5],[100,3.7],[200,2.99],[300,null]],"d":"Gravação a laser e arte simples inclusas. Preço vale a partir de cada quantidade (ex.: 10, 20, 30...)","adds":[["Frente e verso",0.5]],"prazo":"1 a 3 dias úteis","obs":"300+ unidades: consultar gerência. Confirmar quantidade, prazo e arte. Faixas entre quantidades: conferir."},{"id":"p54","n":"Kit Caneta + Lapiseira Metálica","c":"Laser","t":"tier","v":null,"tiers":[[1,39.9],[10,34.9],[25,32.9],[50,29.9],[100,27.9]],"d":"Estojo metálico, personalização a laser, mesma arte em todas as unidades, 1 posição","adds":[["Nomes diferentes",3]],"obs":"NÃO conceder desconto abaixo da tabela sem autorização da gerência. Gravação adicional no estojo: consultar produção."},{"id":"p55","n":"Chaveiro de Metal Personalizado a Laser","c":"Laser","t":"tier","v":null,"tiers":[[1,24.9],[2,20],[3,17.9],[11,14.9],[31,11.9],[101,9.9]],"mat":"Metal","d":"Embalagem simples inclusa","prazo":"1 a 3 dias úteis após aprovação da arte"},{"id":"p56","n":"Chaveiro Boton","c":"Laser","t":"fixed","opts":[["Modelo da foto enviada no grupo",12.9],["Só o boton, sem tag e sem tassel",9]],"d":""},{"id":"p57","n":"DTF Têxtil (tecidos em geral)","c":"DTF Têxtil","t":"fixed","opts":[["1 folha A4",20],["2 folhas A4 (R$ 15,00 cada)",30],["Metro (30cm x 1m)",50]],"prazo":"Folhas avulsas: impressão às 17h • Metro: na hora (conforme demanda)","d":""},{"id":"p58","n":"DTF UV (materiais rígidos)","c":"DTF UV","t":"fixed","opts":[["1 folha A4",30],["2 folhas A4 (R$ 25,00 cada)",50],["Metro (30cm x 1m)",70]],"prazo":"Folhas avulsas: impressão às 17h • Metro: na hora (conforme demanda)","d":""},{"id":"p59","n":"Caneca de Porcelana","c":"Balcão","t":"fixed","opts":[["Branca – Sem personalizar",24.9],["Branca – Personalizada",39.9],["Alça coração – Sem personalizar",39.9],["Alça coração – Personalizada",54.9],["Alça metalizada – Sem personalizar",39.9],["Alça metalizada – Personalizada",54.9],["Com colher – Sem personalizar",44.9],["Com colher – Personalizada",64.9],["Alça e interior colorida – Sem personalizar",29.9],["Alça e interior colorida – Personalizada",54.9],["Corpo coração – Sem personalizar",39.9],["Corpo coração – Personalizada",59.9],["Espelhada – Sem personalizar",49.9],["Espelhada – Personalizada",64.9],["Glitter – Sem personalizar",44.9],["Glitter – Personalizada",60.9],["Preta mágica – Sem personalizar",39.9],["Preta mágica – Personalizada",54.9],["Vidro chopp 475ml – Sem personalizar",45.9],["Vidro chopp 475ml – Personalizada",60.9],["Vidro chopp 475ml degradê – Sem personalizar",54.9],["Vidro chopp 475ml degradê – Personalizada",69.9],["Vidro chopp 475ml neon – Sem personalizar",49.9],["Vidro chopp 475ml neon – Personalizada",64.9]],"mat":"Porcelana","d":"Preço para venda"},{"id":"p60","n":"Balde para Gelo (sem personalização)","c":"Balcão","t":"fixed","opts":[["Cores",34.9],["Degradê",39.9]],"adds":[["Personalização com vinil adesivo",30]],"d":""},{"id":"p61","n":"Caneca – venda sem personalização","c":"Balcão","t":"fixed","opts":[["300ml Cores",2.89],["450ml Cores",4.59],["450ml Degradê",6.59],["450ml Bicolor",6.99],["400ml Slim Cores",4.39],["400ml Slim Degradê",6.99],["400ml Slim Bicolor",6.99]],"d":"Preço para venda sem personalização"},{"id":"p62","n":"Copo Twister – venda sem personalização","c":"Balcão","t":"fixed","opts":[["Cores com tampa e canudo",4.59],["Degradê",5.99]],"d":"Preço para venda sem personalização"},{"id":"p63","n":"Copo Long Drink – venda sem personalização","c":"Balcão","t":"fixed","opts":[["350ml Cores",2.49],["350ml Cores Glitter",2.69],["350ml Cores Borda Metalizada",3.99],["300ml Bicolor",4.59],["300ml Degradê",4.59],["300ml Metalizado",5.49],["Tampa e canudo chantilly p/ copo 350ml",1.49]],"d":"Preço para venda sem personalização"},{"id":"p64","n":"Copo Tulipa – venda sem personalização","c":"Balcão","t":"fixed","opts":[["Cores",4.99]],"d":"Preço para venda sem personalização"},{"id":"p65","n":"Garrafa Acqua Bio 450ml – venda sem personalização","c":"Balcão","t":"fixed","opts":[["Cores",14.9],["Cores Degradê",14.9],["Cores Bicolor",15.9]],"d":"Preço para venda sem personalização"},{"id":"p66","n":"Taça Champanhe 180ml – venda sem personalização","c":"Balcão","t":"fixed","opts":[["Cores",3.99],["Cores Borda Metalizada",5.49],["Bicolor",6.99],["Degradê",6.99],["Degradê Borda Metalizada",7.99]],"d":"Preço para venda sem personalização"},{"id":"p67","n":"Taça Gim – venda sem personalização","c":"Balcão","t":"fixed","opts":[["Cores",5.49],["Cores Borda Metalizada",9.49],["Cores Cintilante",6.99],["Degradê",7.59],["Degradê Borda Metalizada",11.99],["Bicolor",7.99]],"d":"Preço para venda sem personalização"},{"id":"p68","n":"Taça Vinho – venda sem personalização","c":"Balcão","t":"fixed","opts":[["Cores",null],["Cores Borda Metalizada",null]],"d":"Preço para venda sem personalização"}]}</script>
+<script>
+'use strict';
+const BASE=JSON.parse(document.getElementById('catalog').textContent), KEY='maxicopy.orcamentos.v2';
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)], clone=x=>JSON.parse(JSON.stringify(x));
+const esc=x=>String(x??'').replace(/[&<>"']/g,a=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[a]));
+const money=n=>n==null?'Consultar':(n/100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const stamp=()=>new Date().toISOString(), date=x=>new Date(x).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'});
+const cents=n=>Math.round((n+Number.EPSILON)*100), fmt=n=>n==null?'':String(n).replace('.',',');
+const uid=()=>globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,10);
+const num=(x,financial=false)=>{
+ if(typeof x==='number')return Number.isFinite(x)&&x>=0&&x<=1e9?x:null;
+ let s=String(x??'').trim();if(financial)s=s.replace(/^R\$\s*/i,'').trim();
+ if(!s)return null;
+ if(financial && /^\d{1,3}(\.\d{3})+(,\d{1,2})?$/.test(s))s=s.replace(/\./g,'').replace(',','.');
+ else if(/^\d+(?:[,.]\d+)?$/.test(s))s=s.replace(',','.');
+ else return null;
+ const n=Number(s);return Number.isFinite(n)&&n>=0&&n<=1e9?n:null;
+};
+const integer=x=>{let n=num(x);return n!==null&&Number.isSafeInteger(n)&&n>=1&&n<=1000000?n:null};
+const mny=x=>{let n=num(x,true);return n===null||n*100>1e11?null:cents(n)};
+const emptyDraft=()=>({items:[],client:'',phone:'',note:'',discount:'',discType:'R$',fee:'',id:uid()});
+const norm=s=>String(s??'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const words=s=>norm(s).replace(/m²/g,'m2').replace(/(?<=\d)\s+(?=cm\b|mm\b|ml\b|m\b)/g,'').replace(/[^a-z0-9.,]+/g,' ').trim().split(/\s+/).filter(Boolean).map(w=>{
+ const map={canecas:'caneca',canetas:'caneta',brancas:'branca',brancos:'branco',personalizada:'personalizado',personalizadas:'personalizado',personalizados:'personalizado',personalizar:'personalizado',adesivos:'adesivo',chaveiros:'chaveiro',trofeus:'trofeu',tacas:'taca',copos:'copo',banners:'banner',folhas:'folha',lados:'lado',cores:'cor',champagne:'champanhe',champanhe:'champanhe',acrilica:'acrilico',acrilicas:'acrilico',acrilicos:'acrilico',metalizadas:'metalizada',metalizados:'metalizado',magicas:'magica',pacotes:'pacote',recorte:'corte',metros:'metro',unidades:'un',unidade:'un'};return map[w]||w;
+});
+const ignored=new Set(['de','da','do','das','dos','e','para','por','em','p','a','o','um','uma','com','sem','ate']);
+function parseQuery(input){
+ let s=norm(input).replace(/×/g,'x').replace(/\b(metros quadrados|metro quadrado)\b/g,'m2'),dim=null,q=null,pack=null;
+ let d=s.match(/(\d+(?:[.,]\d+)?)\s*(mm|cm|m)?\s*x\s*(\d+(?:[.,]\d+)?)\s*(mm|cm|m)?\b/i);
+ if(d){let a=num(d[1]),b=num(d[3]);let un=d[4]||d[2]||'cm';if(d[2]&&d[4]&&d[2]!==d[4]){const k={mm:.1,cm:1,m:100};a*=k[d[2]];b*=k[d[4]];un='cm'}dim={w:a,h:b,un,assumed:!d[2]&&!d[4]};s=s.replace(d[0],' ')}
+ let l=s.match(/\b([12])\s+lados?\b/);let side=l?+l[1]:null;if(l)s=s.replace(l[0],' ');
+ let sheet=s.match(/(?:^|\s)(-?\d+(?:[.,]\d+)?)\s*(folhas?|pacotes?)\b/);if(sheet){q=num(sheet[1])??-1;pack=sheet[2].startsWith('folha')?'folha':'pacote';s=s.replace(sheet[0],' ')}
+ if(q===null){let m=s.match(/^\s*(-?\d+(?:[.,]\d+)?)\s+(?=[a-z])/);if(!m)m=s.match(/\b(?:qtd\s*[:=]?\s*|quantidade\s*[:=]?\s*)(-?\d+(?:[.,]\d+)?)\b/);if(!m)m=s.match(/(?:^|\s)(-?\d+(?:[.,]\d+)?)\s*(?:unidades?|un)\s*$/);if(!m)m=s.match(/\s(-?\d+(?:[.,]\d+)?)\s*$/);if(m){q=num(m[1])??-1;s=s.replace(m[0],' ')}}
+ let personal=/\bsem\s+personaliza\w*/.test(s)?'sem':/\bpersonaliza\w*/.test(s)?'com':null;
+ let cut=/\bsem\s+(recorte|corte)\b/.test(s)?'sem':/\bcom\s+(recorte|corte)\b/.test(s)?'com':null;
+ return {tokens:words(s).filter(w=>!ignored.has(w)&&w!=='un'),q,dim,side,pack,personal,cut};
+}
+function optionList(p){return p.t==='tier'?(p.v||['Preço por unidade']).map((label,i)=>({id:i,label,price:p.tiers[0]?.[i+1]??null})):(p.opts||[]).map((o,i)=>({id:i,label:['p57','p58'].includes(p.id)?o[0].replace(/\s*\(R\$[^)]*\)/g,''):o[0],price:o[1]}))}
+function packUnits(p,o){
+ if(p.un==='pacote'){let m=o.label.match(/(\d+)\s*un\b/i);return m?+m[1]:null}
+ if(p.id==='p57'||p.id==='p58'){let m=o.label.match(/^(\d+)\s+folha/i);return m?+m[1]:null}
+ return null;
+}
+function dims(label){let d=norm(label).match(/(\d+(?:[.,]\d+)?)\s*(mm|cm|m)?\s*x\s*(\d+(?:[.,]\d+)?)\s*(mm|cm|m)\b/);if(!d)return null;return {w:num(d[1]),h:num(d[3]),un:d[4],unw:d[2]||d[4]}}
+function equalDims(a,b){let k={mm:.1,cm:1,m:100};const w=a.w*k[a.unw||a.un],h=a.h*k[a.un],x=b.w*k[b.un],y=b.h*k[b.un];return Math.abs(w-x)<1e-7&&Math.abs(h-y)<1e-7}
+function hasPersonal(p,o){const v=norm(p.n+' '+o.label);if(/sem personaliza|sem personaliz/.test(v))return 'sem';if(/personaliz/.test(v)||p.c==='Personalizados')return 'com';return null}
+const popular=['p59','p39','p37','p58','p57','p33','p47','p40','p53','p1','p52','p50'];
+function distance(a,b){let r=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){let n=[i];for(let j=1;j<=b.length;j++)n[j]=Math.min(n[j-1]+1,r[j]+1,r[j-1]+(a[i-1]===b[j-1]?0:1));r=n}return r[b.length]}
+function searchCatalog(products,input,cat='Todas',favs=[],fuzzy=false){
+ const q=parseQuery(input), blank=!input.trim(),out=[];
+ for(const p of products){
+  if(p.archived||['Favoritos','Recentes'].includes(cat)&&!favs.includes(p.id)||!['Todas','Favoritos','Recentes'].includes(cat)&&p.c!==cat)continue;
+  for(const o of optionList(p)){
+   if(q.side&&p.v&&o.id!==q.side-1)continue;
+   if(q.personal&&hasPersonal(p,o)!==q.personal)continue;
+   if(q.cut&&p.id==='p38'&&!(norm(o.label).includes(q.cut==='sem'?'sem recorte':'com recorte')))continue;
+   if(q.cut==='sem'&&p.id==='p37')continue;
+   const size=dims(o.label);
+   if(q.dim&&p.t!=='m2'&&(!size||!equalDims(size,q.dim)))continue;
+   if(q.dim&&p.id==='p38'){let k={mm:.1,cm:1,m:100};if(q.dim.w*k[q.dim.un]<=8||q.dim.h*k[q.dim.un]<=8)continue}
+   const pu=packUnits(p,o);
+   if(q.pack==='folha'&&(pu==null||!['p57','p58'].includes(p.id)||pu!==q.q))continue;
+   if(q.q!=null&&pu&&q.pack!=='pacote'&&q.q!==pu)continue;
+   let nwords=words(p.n),owords=words(o.label), context=words([p.c,p.mat,p.k,p.d].join(' '));
+   const variants=optionList(p).flatMap(v=>words(v.label));
+   if(q.tokens.some(t=>t!=='personalizado'&&!nwords.includes(t)&&variants.includes(t)&&!owords.includes(t)))continue;
+   if(p.id==='p61')nwords.push('acrilico');
+   if(p.id==='p39')nwords.push('lona','banner');if(p.id==='p40')nwords.push('lona','banner');
+   if(hasPersonal(p,o)==='com')context.push('personalizado');
+   if(p.id==='p37')context.push('adesivo','vinil','corte','recorte');
+   if(p.id==='p58')context.push('dtf','uv','folha');
+   if(p.id==='p57')context.push('dtf','textil','folha');
+   let rank=0,ok=true;
+   for(const t of q.tokens){
+    if(t==='personalizado'&&q.personal)continue;
+    const same=(x)=>x===t, prefix=(x)=>t.length>=3&&x.startsWith(t);
+    if(nwords.some(same))rank+=10;
+    else if(owords.some(same))rank+=9;
+    else if(context.some(same))rank+=3;
+    else if([...nwords,...owords].some(prefix))rank+=5;
+    else if(context.some(prefix))rank+=1;
+    else if(fuzzy&&t.length>=5&&[...nwords,...owords].some(w=>Math.abs(w.length-t.length)<=1&&distance(w,t)<=1))rank+=1;
+    else{ok=false;break}
+   }
+   if(!ok)continue;
+   if(q.dim&&p.t!=='m2')rank+=25;
+   if(q.pack==='folha')rank+=20;
+   if(q.side&&p.v)rank+=12;
+   if(!blank&&p.id==='p59')rank+=.5;
+   if(!blank&&q.tokens.includes('dtf')&&['p57','p58'].includes(p.id))rank+=4;
+   if(!blank&&q.tokens.includes('banner')&&p.id==='p39')rank+=3;
+   let sel={o:o.id,q:q.q!=null?(pu&&q.pack!=='pacote'?1:q.q):Math.max(1,p.minq||p.tiers?.[0]?.[0]||1),w:'',h:'',un:'cm',adds:[],pct:false,manual:'',reason:'',detail:'',notes:''};
+   if(p.t==='m2'&&q.dim){sel.w=String(q.dim.w);sel.h=String(q.dim.h);sel.un=q.dim.un}
+   if(q.dim&&q.dim.assumed&&p.t==='m2')sel.assumed=true;
+   out.push({p,o,sel,rank});
+  }
+ }
+ if(blank){const first=new Map();for(const r of out){const preferred=r.p.id==='p59'?r.o.id===1:r.p.id==='p39'?r.o.id===2:r.p.id==='p37'?r.o.id===10:r.o.id===0;if(!first.has(r.p.id)||preferred)first.set(r.p.id,r)}return [...first.values()].sort((a,b)=>(popular.includes(a.p.id)?popular.indexOf(a.p.id):100)-(popular.includes(b.p.id)?popular.indexOf(b.p.id):100)||a.p.n.localeCompare(b.p.n,'pt-BR'))}
+ return out.sort((a,b)=>b.rank-a.rank||a.p.n.localeCompare(b.p.n,'pt-BR')||a.o.id-b.o.id);
+}
+const reviewText={
+ p33:'Há 21 preços de MDF divergentes da tabela de 09/12/2026. Confirme a tabela vigente antes de emitir.',
+ p44:'O título da referência identifica MDF cru no cadastro de MDF Black. Confira o material.',
+ p48:'A tabela tem duas linhas de PS 3 mm frente e verso (R$ 600 e R$ 650/m²). Confirme a opção correta.'
+};
+function initial(){return {v:2,catalog:clone(BASE),draft:emptyDraft(),history:[],favorites:[],recent:[],review:{},audit:[],legacy:[]}}
+const findP=(id)=>state.catalog.prods.find(x=>x.id===id);
+function calc(p,s,review={}){
+ let q=integer(s.q),o=optionList(p).find(x=>x.id===Number(s.o));
+ const invalid=e=>({status:'invalid',error:e,q,total:null,unit:null,desc:o?.label||''});
+ if(!q)return invalid('Informe uma quantidade inteira maior que zero.');
+ if(!o)return invalid('Selecione uma opção válida.');
+ if(q<(p.minq||1)||p.t==='tier'&&q<(p.tiers[0]?.[0]||1))return invalid('Pedido mínimo de '+Math.max(p.minq||1,p.tiers?.[0]?.[0]||1)+' unidades.');
+ let area=null,rate=null,u=null,t=null,wait='',note='',tier=null,desc=o.label,extras=[],manual=false,warning=[];
+ const pu=packUnits(p,o);
+ if(p.t==='tier'){
+  let row=[...p.tiers].reverse().find(x=>q>=x[0]);tier=row?.[0]??null;rate=row?.[o.id+1]??null;
+  if(rate===null)wait='Preço da quantidade a consultar.';
+  else u=cents(rate);
+ }else if(p.t==='fixed'){
+  rate=o.price;
+  if(rate===null)wait='Preço dessa opção não cadastrado.';
+  else u=cents(rate);
+  if(p.id==='p42')wait='Preço inicial. Confirme a montagem de arte.';
+ }else if(p.t==='m2'){
+  let w=num(s.w),h=num(s.h),k={mm:.001,cm:.01,m:1}[s.un];
+  if(w===null||h===null||w<=0||h<=0||!k)return invalid('Informe largura e altura positivas e a unidade.');
+  area=w*k*h*k;
+  if(!Number.isFinite(area)||area>1000000)return invalid('Área fora do limite.');
+  desc=o.label+' · '+w.toLocaleString('pt-BR')+' × '+h.toLocaleString('pt-BR')+' '+s.un;
+  if(s.assumed)wait='Confira as medidas: a consulta assumiu centímetros.';
+  if(p.id==='p38'&&(w*k<=.08||h*k<=.08))return invalid('Esta tabela vale acima de 8 × 8 cm. Consulte os pacotes ou a gerência.');
+  rate=o.price;
+  if(p.thr){
+   const [lim,above,below,bound]=p.thr;
+   if(Math.abs(area-lim)<1e-10&&!['above','below'].includes(bound))wait='Tabela sem regra para exatamente '+lim+' m². Confirme a tarifa.';
+   rate=area>lim||Math.abs(area-lim)<1e-10&&bound==='above'?above:below;
+  }
+  if(rate===null)wait='Tarifa por m² a consultar.';
+  else t=Math.round(area*q*cents(rate));
+ }
+ if(p.id==='p33'&&!review[p.id])wait=reviewText.p33;
+ if(p.id==='p44'&&!review[p.id])wait=reviewText.p44;
+ if(p.id==='p48'&&o.id>=4&&!review[p.id])wait=reviewText.p48;
+ if(['p33','p34'].includes(p.id)&&q>10)wait='Acima de 10 unidades: confirme o desconto com a gerência.';
+ if(p.id==='p51'&&q>100)wait='Acima de 100 unidades: confirmar condição especial.';
+ for(let i=0;i<(p.adds||[]).length;i++)if(s.adds?.includes(i)){
+  const a=p.adds[i];extras.push(a[0]);if(t!==null)t+=cents(a[1])*q;else if(u!==null)u+=cents(a[1]);
+ }
+ if(t===null&&u!==null)t=u*q;
+ if(t!==null&&p.min&&t<cents(p.min)){t=cents(p.min);note='Pedido mínimo de '+money(t)+' aplicado.'}
+ if(t!==null&&s.pct&&p.pct){t=Math.round(t*(1+p.pct[1]/100));extras.push(p.pct[0])}
+ if(extras.length)desc+=' + '+extras.join(' + ');
+ if(s.detail?.trim())desc+=' · '+s.detail.trim();
+ if(s.manual!==''&&s.manual!=null){
+  let v=mny(s.manual);if(v===null||!String(s.reason??'').trim())return invalid('Informe valor total válido e o motivo da confirmação.');
+  t=v;wait=s.assumed?'Confirme as medidas e a unidade.':'';manual=true;
+ }
+ if(!Number.isSafeInteger(t)&&t!==null)return invalid('Valor fora do limite de cálculo.');
+ if(t!==null&&t<0)return invalid('Valor inválido.');
+ if((p.id==='p57'||p.id==='p58')&&pu===1&&q>=2)warning.push('Confira a opção de duas folhas, que pode sair mais barata.');
+ if(!manual&&p.t==='tier'&&t!==null){let next=p.tiers.find(r=>r[0]>q&&r[o.id+1]!=null);if(next){let price=next[o.id+1]+(p.adds||[]).reduce((sum,a,i)=>sum+(s.adds?.includes(i)?a[1]:0),0);let nt=cents(price)*next[0];if(s.pct&&p.pct)nt=Math.round(nt*(1+p.pct[1]/100));if(nt<t)warning.push('Compare '+next[0]+' un por '+money(nt)+' ('+money(t-nt)+' a menos).')}}
+ let prazo=p.prazo||'';
+ if(['p57','p58'].includes(p.id))prazo=pu?'Folhas avulsas: impressão às 17h':'Metro: na hora, conforme demanda';
+ let unit=t===null?null:t/q, exact=unit===null||Number.isInteger(unit);
+ return {status:wait||t===null?'pending':'ok',error:wait|| (t===null?'Consultar preço.':''),q,total:wait?null:t,estimate:t,unit:wait?null:unit,exact,desc,area,rate,note,tier,pack:pu,physical:pu?pu*q:null,prazo,warning,manual};
+}
+function makeItem(p,sel,review,id=uid()){const r=calc(p,sel,review);return {id,pid:p.id,name:p.n,category:p.c,product:clone(p),sel:clone(sel),...r,notes:sel.notes||'',review:!!review[p.id],created:stamp()}}
+function totalDraft(d){
+ const pending=d.items.filter(i=>i.status!=='ok').length,sub=d.items.reduce((a,i)=>a+(i.status==='ok'&&Number.isSafeInteger(i.total)?i.total:0),0);
+ const val=d.discount===''||d.discount==null?0:num(d.discount,true);
+ const fee=d.fee===''||d.fee==null?0:mny(d.fee);
+ let err='',disc=0;
+ if(val===null)err='Desconto inválido.';
+ else if(d.discType==='%'){if(val>100)err='Desconto máximo de 100%.';else disc=Math.round(sub*val/100)}
+ else {disc=cents(val);if(disc>sub)err='Desconto maior que o subtotal.'}
+ if(fee===null)err='Taxa extra inválida.';
+ if(d.items.some(i=>i.pid==='p54')&&disc>0&&!String(d.approval||'').trim())err='Desconto do kit de caneta exige autorização da gerência.';
+ return {pending,sub,disc,fee:fee||0,err,valid:d.items.length>0&&!pending&&!err,total:!err&&!pending&&d.items.length?sub-disc+(fee||0):null};
+}
+function validCatalog(c){return c&&Array.isArray(c.prods)&&c.prods.length>0&&Array.isArray(c.cats)&&c.cats.every(x=>typeof x==='string')&&new Set(c.prods.map(p=>p.id)).size===c.prods.length&&c.prods.every(p=>typeof p.id==='string'&&typeof p.n==='string'&&p.n.trim()&&typeof p.c==='string'&&(!p.v||Array.isArray(p.v)&&p.v.length>0&&p.v.every(v=>typeof v==='string'))&&(!p.minq||integer(p.minq)!==null)&&(!p.min||priceOK(p.min))&&['fixed','tier','m2'].includes(p.t)&&(p.t==='tier'?Array.isArray(p.tiers)&&p.tiers.length&&p.tiers.every((r,i)=>Array.isArray(r)&&r.length===1+(p.v?.length||1)&&integer(r[0])&&(!i||r[0]>p.tiers[i-1][0])&&r.slice(1).every(priceOK)):Array.isArray(p.opts)&&p.opts.length&&p.opts.every(r=>Array.isArray(r)&&typeof r[0]==='string'&&r[0].trim()&&priceOK(r[1])))&&(!p.thr||Array.isArray(p.thr)&&num(p.thr[0])>0&&priceOK(p.thr[1])&&priceOK(p.thr[2]))&&(!p.adds||Array.isArray(p.adds)&&p.adds.every(a=>typeof a[0]==='string'&&num(a[1])!==null))&&(!p.pct||typeof p.pct[0]==='string'&&num(p.pct[1])!==null))}
+function priceOK(v){return v===null||typeof v==='number'&&Number.isFinite(v)&&v>=0&&v<=1e9}
+function validItem(i){return i&&typeof i.id==='string'&&typeof i.name==='string'&&i.sel&&i.product&&typeof i.desc==='string'&&['ok','pending'].includes(i.status)&&integer(i.q)&&(i.status==='ok'?Number.isSafeInteger(i.total)&&i.total>=0:i.total===null)}
+function validateState(o){return o?.v===2&&validCatalog(o.catalog)&&o.draft&&Array.isArray(o.draft.items)&&o.draft.items.every(validItem)&&Array.isArray(o.history)&&o.history.every(h=>h.draft?.items?.every(validItem)&&typeof h.number==='string'&&typeof h.date==='string'&&totalDraft(h.draft).valid&&h.total===totalDraft(h.draft).total)&&Array.isArray(o.favorites)&&Array.isArray(o.recent)&&o.review&&typeof o.review==='object'&&Array.isArray(o.audit)&&Array.isArray(o.legacy)}
+let state=initial(), storageOK=true,storageMsg='', loadedRaw=null,corruptStorage=false;
+try{loadedRaw=localStorage.getItem(KEY);if(loadedRaw){let o=JSON.parse(loadedRaw);if(!validateState(o))throw Error('Dados locais inválidos. Faça backup de emergência e restaure.');state=o}}catch(e){storageOK=false;corruptStorage=loadedRaw!==null;storageMsg=String(e.message||e)}
+let conflict=false;function persist(){if(corruptStorage){notify('Base local inválida. Exporte os dados de emergência e restaure um backup.');return false}if(conflict){notify('Outra aba alterou a base. Exporte o backup antes de recarregar.');return false}try{localStorage.setItem(KEY,JSON.stringify(state));storageOK=true;setStatus();return true}catch(e){storageOK=false;storageMsg='Não foi possível gravar no navegador. Exporte o backup.';setStatus();notify(storageMsg);return false}}
+function setStatus(){let el=$('#storage-status');if(!el)return;el.classList.toggle('error',!storageOK||conflict);el.querySelector('span').textContent=conflict?'Outra aba alterou a base':storageOK?'Dados neste navegador':'Armazenamento indisponível';el.title=storageMsg}
+window.addEventListener('storage',e=>{if(e.key===KEY){conflict=true;setStatus();notify('Outra aba atualizou os dados. Exporte esta sessão e recarregue.')}})
+let view='search', query='', category='Todas', limit=18, resultCache=[], adminQuery='', histQuery='', toastTimer, activeEditor=null, csvReview=null, undoData=null;
+function notify(s){let el=$('#notify');el.textContent=s;el.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.hidden=true,4000)}
+function modal(title,body,foot='',sub=''){let el=$('#modal');el.innerHTML='<div class="modal-top"><div><h2>'+esc(title)+'</h2>'+(sub?'<p class="small">'+esc(sub)+'</p>':'')+'</div><button class="icon-btn" data-action="close" aria-label="Fechar">×</button></div><div class="modal-body">'+body+'</div>'+(foot?'<div class="modal-foot">'+foot+'</div>':'');if(!el.open)el.showModal()}
+function closeModal(){let el=$('#modal');if(el.open)el.close();activeEditor=null}
+function button(label,action,cls='',attrs=''){return '<button type="button" class="btn '+cls+'" data-action="'+action+'" '+attrs+'>'+label+'</button>'}
+function field(label,control){return '<label class="field">'+label+control+'</label>'}
+function input(id,val='',attrs=''){return '<input id="'+id+'" value="'+esc(val)+'" '+attrs+'>'}
+function opt(v,label,selected){return '<option value="'+esc(v)+'" '+(String(v)===String(selected)?'selected':'')+'>'+esc(label)+'</option>'}
+function nav(v){view=v;$$('nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===v));render();if(v==='search')setTimeout(()=>$('#search')?.focus(),0)}
+function render(){
+ if(view==='search'){
+  $('#app').innerHTML='<div class="layout"><main><div class="titleline"><h1>Consulta de preços</h1><p class="muted">Encontre o produto e monte seu orçamento em segundos.</p><button class="btn ghost sm" data-action="help" style="padding-left:0">ⓘ Como usar</button></div><section class="searchpanel"><h2>O que o cliente precisa?</h2><div class="searchline"><span aria-hidden="true" style="font-size:23px">⌕</span><input id="search" type="search" placeholder="Ex.: 5 canecas brancas personalizadas" autocomplete="off" value="'+esc(query)+'" aria-label="Pesquisar produtos"><button data-action="reset-search" title="Limpar busca" aria-label="Limpar busca">×</button></div><p class="example">Experimente: <button class="chip" data-action="example" data-q="banner 60x90 arquivo pronto">banner 60x90</button> <button class="chip" data-action="example" data-q="100 adesivos 5x5 com corte">100 adesivos 5x5</button> <button class="chip" data-action="example" data-q="DTF UV 2 folhas">DTF UV 2 folhas</button></p></section><div id="filters" class="filterbar"></div><div id="results"></div><p class="footnote">Catálogo inicial do seu arquivo. Valores e regras que exigem confirmação são sinalizados.</p></main><aside class="cart" id="cart" aria-label="Orçamento atual"></aside></div><button class="btn dark mobile-cart" id="mobile-cart" data-action="cart-open"></button>';
+  renderFilters();renderResults();renderCart();if(corruptStorage){$('#results').insertAdjacentHTML('beforebegin','<div class="banner err" style="margin-bottom:12px">A base local não pôde ser lida. Seus dados originais foram preservados. Use Tabela de preços para exportar o arquivo de emergência e restaurar.</div>')}
+ }else if(view==='history')renderHistory();else renderAdmin();setStatus();
+}
+function renderFilters(){$('#filters').innerHTML=['Todas','Favoritos','Recentes',...state.catalog.cats].map(c=>'<button class="chip '+(category===c?'on':'')+'" data-action="filter" data-cat="'+esc(c)+'">'+(c==='Favoritos'?'★ ':'')+esc(c)+'</button>').join('')}
+function renderResults(){
+ if(!$('#results'))return;
+ resultCache=searchCatalog(state.catalog.prods,query,category,category==='Recentes'?state.recent:state.favorites);let fuzzy=false;
+ if(!resultCache.length&&query.trim()){resultCache=searchCatalog(state.catalog.prods,query,category,category==='Recentes'?state.recent:state.favorites,true);fuzzy=resultCache.length>0}
+ let title=query.trim()?(fuzzy?'Você quis dizer?':'Resultados'):(category==='Favoritos'?'Favoritos':category==='Recentes'?'Consultados recentemente':category==='Todas'?'Produtos mais úteis':'Produtos de '+category);
+ let count=resultCache.length;
+ let html='<div class="section-head"><h2>'+esc(title)+'</h2><span class="small">'+count+' '+(query.trim()?'opções':'produtos')+'</span></div>';
+ if(!count)html+='<div class="empty"><strong>Nenhum resultado encontrado</strong>Tente o nome do produto, sem medida ou quantidade, ou escolha outra categoria.'+(category!=='Todas'?'<p style="margin-top:12px">'+button('Buscar em todas','all-categories')+'</p>':'')+'</div>';
+ else html+='<div class="list">'+resultCache.slice(0,limit).map((x,i)=>{
+  const {p,o,sel}=x;let r=calc(p,sel,state.review);
+  let needsDim=p.t==='m2'&&r.status==='invalid',pending=r.status!=='ok',price=needsDim?(p.thr?money(cents(p.thr[1]))+'–'+money(cents(p.thr[2]))+'/m²':o.price==null?'Consultar':money(cents(o.price))+'/m²'):r.status==='ok'?money(r.total):r.estimate!=null?money(r.estimate):'Consultar';
+  const sub=needsDim?'Informe medidas':r.status==='ok'?(r.physical?r.q+' '+(p.un==='pacote'?'pacote(s)':'conjunto(s)')+' · '+r.physical+' '+(p.un==='pacote'?'un':'folha(s)'):r.q+' '+(['p57','p58'].includes(p.id)&&norm(r.desc).startsWith('metro')?'metro(s)':p.un||'un')+' · '+(r.exact?money(r.unit):'valor por área')+(r.exact?' / '+(p.un||'un'):'')):r.error||'Conferir';
+  return '<article class="result"><div><div class="row"><span class="badge">'+esc(p.c)+'</span>'+(p.t==='m2'?'<span class="badge">m²</span>':'')+(pending&&!needsDim?'<span class="badge warn">Conferir</span>':'')+'</div><div class="row spread" style="margin-top:6px"><h3>'+esc(p.n)+'</h3><button class="icon-btn '+(state.favorites.includes(p.id)?'faved':'')+'" data-action="fav" data-id="'+esc(p.id)+'" title="Favoritar" aria-label="Favoritar">'+(state.favorites.includes(p.id)?'★':'☆')+'</button></div><p class="option">'+esc(r.desc||o.label)+'</p>'+(p.t==='tier'&&r.tier?'<p class="small">Faixa a partir de '+r.tier+' un</p>':'')+'</div><div><div class="amount '+(pending&&!needsDim?'pending':'')+'">'+esc(price)+'</div><p class="price-sub">'+esc(sub)+'</p></div><div class="row wrap result-actions"><button class="btn sm" data-action="configure" data-index="'+i+'">Opções</button>'+(r.status==='ok'&&!fuzzy?button('Copiar','quick-copy','sm','data-index="'+i+'"')+button('＋','quick-add','primary sm','data-index="'+i+'" aria-label="Adicionar ao orçamento" title="Adicionar ao orçamento"'):button('Calcular','configure','primary sm','data-index="'+i+'"'))+'</div></article>'
+ }).join('')+'</div>'+(count>limit?'<div class="r" style="margin:15px 0">'+button('Ver mais '+Math.min(30,count-limit)+' opções','more')+'</div>':'');
+ $('#results').innerHTML=html;
+}
+function renderCart(){
+ let host=$('#cart');if(!host)return;const d=state.draft,t=totalDraft(d);
+ host.innerHTML='<div class="cart-head"><div class="row spread"><div><h2>Orçamento atual</h2><p class="small">'+d.items.length+' '+(d.items.length===1?'item':'itens')+' · Rascunho</p></div><button class="btn sm cart-close" data-action="cart-close">Fechar</button><button class="btn sm" data-action="new">Novo</button></div><div class="stack" style="margin-top:12px;gap:8px">'+field('Nome do cliente (opcional)',input('client',d.client,'placeholder="Nome do cliente" data-draft="client"'))+'<div class="cols">'+field('Telefone',input('phone',d.phone,'placeholder="(73) 99999-0000" data-draft="phone" inputmode="tel"'))+field('Observação',input('draft-note',d.note,'placeholder="Ex.: retirar na loja" data-draft="note"'))+'</div></div></div><div class="cart-body">'+(d.items.length?d.items.map(i=>'<article class="cart-item"><h3>'+esc(i.name)+'</h3><div class="option">'+esc(i.desc)+'</div><div class="row spread"><span class="small">'+esc(qtyText(i))+'</span><strong>'+esc(i.status==='ok'?money(i.total):'A consultar')+'</strong></div>'+(i.status!=='ok'?'<div class="badge warn" style="margin-top:5px">'+esc(i.error)+'</div>':'')+(i.notes?'<p class="small">'+esc(i.notes)+'</p>':'')+'<div class="change"><button data-action="edit-item" data-id="'+esc(i.id)+'">Editar quantidade / opções</button><button class="del" data-action="remove" data-id="'+esc(i.id)+'">Remover</button></div></article>').join(''):'<div class="cart-empty"><div class="bag">▤</div><strong>O orçamento está vazio</strong><p>Pesquise um produto e use o botão + para adicionar.</p></div>')+'</div><div class="cart-foot"><div class="cols"><div class="field">Desconto<div class="row" style="gap:5px"><input value="'+esc(d.discount)+'" data-draft="discount" inputmode="decimal" placeholder="0,00" aria-label="Valor do desconto"><select data-draft="discType" aria-label="Tipo de desconto" style="width:65px;flex-shrink:0">'+opt('R$','R$',d.discType)+opt('%','%',d.discType)+'</select></div></div>'+field('Taxa extra (R$)',input('fee',d.fee,'data-draft="fee" inputmode="decimal" placeholder="0,00"'))+'</div>'+(d.items.some(i=>i.pid==='p54')?field('Autorização de desconto do kit',input('approval',d.approval||'','data-draft="approval" placeholder="Nome de quem autorizou"')):'')+'<div id="cart-summary"></div><div class="button-grid">'+button('Salvar orçamento','save','', 'id="save-btn"')+button('Imprimir / PDF','print','','id="print-btn"')+'</div><div style="margin-top:8px">'+button('Copiar para WhatsApp','copy-quote','primary full','id="copy-btn"')+'</div></div>';
+ renderCartSummary();
+}
+function renderCartSummary(){let el=$('#cart-summary');if(!el)return;let d=state.draft,t=totalDraft(d);el.innerHTML='<div class="totals"><div class="summaryline"><span>'+(t.pending?'Subtotal conhecido':'Subtotal')+'</span><b>'+money(t.sub)+'</b></div>'+(t.disc?'<div class="summaryline"><span>Desconto</span><span>− '+money(t.disc)+'</span></div>':'')+(t.fee?'<div class="summaryline"><span>Taxa extra</span><span>+ '+money(t.fee)+'</span></div>':'')+'</div>'+(t.err?'<div class="banner err">'+esc(t.err)+'</div>':'')+(t.pending?'<div class="banner">'+t.pending+' '+(t.pending===1?'item precisa':'itens precisam')+' de confirmação.</div>':'')+'<div class="total"><label>'+(t.pending?'Total parcial':'Total')+'</label><b>'+(!d.items.length?'R$ 0,00':t.total===null?(t.pending?(t.sub?money(t.sub):'Consultar'):'—'):money(t.total))+'</b></div>';
+ $('#save-btn').disabled=!t.valid;$('#print-btn').disabled=!t.valid;$('#copy-btn').disabled=!t.valid;
+ let m=$('#mobile-cart');if(m)m.innerHTML='<span>Orçamento · '+d.items.length+' item(ns)</span><span>'+esc(t.total!=null?money(t.total):t.pending?'A consultar':money(0))+'</span>';
+}
+function openConfig(p,sel,itemId=null,priorReview=null){
+ const s=clone(sel);activeEditor={p:clone(p),s,itemId,review:priorReview==null?state.review:priorReview?{[p.id]:true}:{}};
+ const options=optionList(p);
+ let html='<div class="small">'+esc(p.d||p.c)+'</div>'+field(p.t==='tier'?'Personalização / opção':p.t==='m2'?'Material / acabamento':'Modelo / tamanho','<select id="cfg-o" data-config>'+options.map(o=>opt(o.id,o.label,s.o)).join('')+'</select>')+
+ '<div id="cfg-quantity">'+field('Quantidade',input('cfg-q',s.q,'data-config inputmode="numeric"'))+'</div>';
+ if(p.t==='m2')html+='<div class="area-cols">'+field('Largura',input('cfg-w',s.w,'data-config inputmode="decimal" placeholder="0"'))+field('Altura',input('cfg-h',s.h,'data-config inputmode="decimal" placeholder="0"'))+field('Unidade','<select id="cfg-un" data-config>'+['mm','cm','m'].map(u=>opt(u,u,s.un)).join('')+'</select>')+'</div>'+(s.assumed?'<label class="row"><input type="checkbox" id="cfg-measure" data-config> Confirmo as medidas e a unidade.</label>':'');
+ if(p.adds?.length||p.pct)html+='<div class="choices"><strong>Adicionais</strong>'+(p.adds||[]).map((a,i)=>'<label><input type="checkbox" data-config class="cfg-add" value="'+i+'" '+(s.adds?.includes(i)?'checked':'')+'> '+esc(a[0])+' (+'+money(cents(a[1]))+'/un)</label>').join('')+(p.pct?'<label><input type="checkbox" data-config id="cfg-pct" '+(s.pct?'checked':'')+'> '+esc(p.pct[0])+'</label>':'')+'</div>';
+ if(p.t==='tier')html+='<details><summary>Ver tabela de quantidades</summary><div class="tablewrap" style="margin-top:8px"><table><thead><tr><th>A partir de</th>'+options.map(o=>'<th>'+esc(o.label)+'</th>').join('')+'</tr></thead><tbody>'+p.tiers.map(r=>'<tr><td>'+r[0]+' un</td>'+r.slice(1).map(n=>'<td>'+esc(n===null?'Consultar':money(cents(n)))+'</td>').join('')+'</tr>').join('')+'</tbody></table></div></details>';
+ if(p.obs)html+='<div class="banner"><b>Aviso interno</b><br>'+esc(p.obs)+'</div>';
+ if(itemId&&findP(p.id)&&!findP(p.id).archived&&(JSON.stringify(findP(p.id))!==JSON.stringify(p)||state.review[p.id]!==priorReview))html+='<div class="info">Existe um cadastro atual para este item. '+button('Consultar valores atuais','cfg-refresh','sm')+'</div>';
+ if(reviewText[p.id]&&!activeEditor.review[p.id])html+='<div class="banner">'+esc(reviewText[p.id])+'</div>';
+ html+=field('Observação para o cliente (opcional)',input('cfg-notes',s.notes,'data-config placeholder="Informação adicional do item"'))+
+ '<details '+(s.manual!==''&&s.manual!=null?'open':'')+'><summary>Informar valor confirmado pela gerência</summary><div class="stack" style="margin-top:10px">'+field('Valor TOTAL confirmado do item (R$)',input('cfg-manual',s.manual,'data-config inputmode="decimal" placeholder="Deixe vazio para usar a tabela"'))+field('Motivo da alteração / confirmação (interno)',input('cfg-reason',s.reason,'data-config placeholder="Ex.: orçamento especial autorizado"'))+'</div></details><div id="cfg-preview"></div>';
+ modal(p.n,html,button('Cancelar','close')+button('Copiar preço','config-copy','','id="cfg-copy"')+button(itemId?'Salvar item':'Adicionar ao orçamento','config-add','primary','id="cfg-add-btn"'),itemId?'Editando o registro de preço já utilizado no orçamento':p.c);
+ updateCfg();
+}
+function readCfg(){
+ const ed=activeEditor,s=ed.s;const read=(id)=>$('#'+id)?.value;
+ for(const k of ['q','w','h','un','notes','manual','reason'])if(read('cfg-'+k)!==undefined)s[k]=read('cfg-'+k);
+ s.o=Number(read('cfg-o'));s.adds=$$('.cfg-add:checked').map(el=>+el.value);s.pct=!!$('#cfg-pct')?.checked;
+ if($('#cfg-measure'))s.assumed=!$('#cfg-measure').checked;
+ return s;
+}
+function updateCfg(){
+ if(!activeEditor||!$('#cfg-preview'))return;let {p,review}=activeEditor,s=readCfg(),r=calc(p,s,review),pu=r.pack;
+ let label=$('#cfg-quantity label');if(label){label.firstChild.textContent=pu?(p.un==='pacote'?'Quantidade de pacotes ('+pu+' un por pacote)':'Quantidade de conjuntos ('+pu+' folha(s) cada)'):'Quantidade de peças / unidades'}
+ $('#cfg-preview').innerHTML='<div class="quote-preview"><div><div class="small">'+(r.status==='ok'?'Valor calculado':r.estimate!=null?'Valor de referência':'Valor')+'</div><b>'+esc(r.status==='ok'?money(r.total):r.estimate!=null?money(r.estimate):'A consultar')+'</b></div><div class="r small">'+(r.area?esc(r.area.toLocaleString('pt-BR',{maximumFractionDigits:6})+' m² por peça')+'<br>':'')+(r.rate!==null&&r.rate!==undefined&&p.t==='m2'?'Tarifa '+money(cents(r.rate))+'/m²<br>':'')+(r.exact&&r.unit!=null?money(r.unit)+' / '+(pu?'conjunto':'un'):'')+(r.physical?'<br>'+r.physical+' '+(p.un==='pacote'?'un no total':'folha(s) no total'):'')+'</div></div>'+(r.error?'<div class="banner '+(r.status==='invalid'?'err':'')+'" style="margin-top:8px">'+esc(r.error)+'</div>':'')+(r.note?'<p class="small">'+esc(r.note)+'</p>':'')+(r.prazo?'<p class="small">Prazo: '+esc(r.prazo)+'</p>':'')+(r.warning||[]).map(w=>'<div class="banner" style="margin-top:6px">'+esc(w)+'</div>').join('');
+ $('#cfg-copy').disabled=r.status!=='ok';$('#cfg-add-btn').disabled=r.status==='invalid';$('#cfg-add-btn').textContent=activeEditor.itemId?'Salvar item':r.status==='pending'?'Adicionar pendência':'Adicionar ao orçamento';
+}
+function addItem(p,s,review=state.review,itemId=null){
+ let i=makeItem(p,s,review,itemId||uid());if(i.status==='invalid'){notify(i.error);return}
+ if(itemId){let pos=state.draft.items.findIndex(x=>x.id===itemId);if(pos<0)return;state.draft.items[pos]=i}else state.draft.items.push(i);
+ state.recent=[p.id,...state.recent.filter(id=>id!==p.id)].slice(0,20);persist();closeModal();renderCart();notify(i.status==='pending'?'Pendência adicionada. Confirme antes de emitir.':itemId?'Item atualizado.':'Adicionado ao orçamento.');
+}
+function qtyText(i){return i.physical?(i.q+' '+(i.product.un==='pacote'?'pacote(s)':'conjunto(s)')+' · '+i.physical+' '+(i.product.un==='pacote'?'un':'folha(s)')):i.q+' '+(['p57','p58'].includes(i.pid)&&norm(i.desc).startsWith('metro')?'metro(s)':i.product.un||'un')}
+function itemText(i){let t=i.name+' — '+i.desc+'\nQuantidade: '+qtyText(i)+'\n';if(i.exact&&i.unit!==null)t+='Valor unitário: '+money(i.unit)+'\n';t+='Subtotal: '+money(i.total);if(i.prazo)t+='\nPrazo: '+i.prazo;if(i.notes)t+='\nObs.: '+i.notes;return t;}
+function quickText(i){return 'Maxicopy • '+i.name+' — '+i.desc+'\n'+qtyText(i)+(i.unit!=null&&i.exact&&i.q>1?' · '+money(i.unit)+' cada':'')+'\nTotal: *'+money(i.total)+'*'+(i.prazo?'\nPrazo: '+i.prazo:'')}
+async function clipboard(text){
+ try{if(!navigator.clipboard?.writeText)throw Error();await navigator.clipboard.writeText(text);notify('Copiado! Cole no WhatsApp.');return}catch(_){}
+ const el=document.createElement('textarea');el.value=text;el.style.position='fixed';el.style.opacity='0';el.style.left='0';const host=$('#modal').open?$('#modal'):document.body;host.appendChild(el);el.focus();el.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}el.remove();if(ok){notify('Copiado! Cole no WhatsApp.');return}
+ modal('Copie o texto',field('Selecione e copie com Ctrl+C','<textarea class="text" id="manual-copy" rows="12">'+esc(text)+'</textarea>'),button('Fechar','close'));$('#manual-copy').focus();$('#manual-copy').select();
+}
+function archiveQuote(){
+ let t=totalDraft(state.draft);if(!t.valid){notify(t.err||'Resolva as pendências antes de emitir.');return null}
+ let d=clone(state.draft), signature=JSON.stringify(d);
+ let existing=state.history.find(h=>h.signature===signature);
+ if(existing)return existing;
+ const code=uid().replace(/-/g,'').slice(0,8).toUpperCase();
+ const h={id:uid(),number:'MC-'+new Date().toLocaleDateString('sv-SE').replace(/-/g,'')+'-'+code,date:stamp(),draft:d,total:t.total,signature};
+ state.history.unshift(h);if(!persist())notify('Orçamento criado, mas não salvo no navegador. Exporte o backup.');
+ return h;
+}
+function quoteText(h){const d=h.draft,t=totalDraft(d);return '*MAXICOPY – SOLUÇÕES DIGITAIS*\n*ORÇAMENTO '+h.number+'*\n'+date(h.date)+'\n'+(d.client?'\nCliente: '+d.client+'\n':'')+'\n'+d.items.map(i=>'▪ '+itemText(i)).join('\n\n')+'\n\nSubtotal: '+money(t.sub)+(t.disc?'\nDesconto: − '+money(t.disc):'')+(t.fee?'\nTaxa extra: '+money(t.fee):'')+'\n*TOTAL: '+money(t.total)+'*'+(d.note?'\n\nObservação: '+d.note:'')+'\n\nAgradecemos pela preferência!\nWhatsApp (73) 99999-8902 / (73) 99834-1928'}
+function printQuote(h){
+ let d=h.draft,t=totalDraft(d);
+ $('#printout').innerHTML='<div class="print-head"><div class="row spread"><div><h1>MAXICOPY</h1><p>Soluções digitais</p><p style="font-size:10pt">Av. Presidente Getúlio Vargas, 3471 • Teixeira de Freitas – BA<br>WhatsApp: (73) 99999-8902 / (73) 99834-1928</p></div><div class="r"><b>ORÇAMENTO</b><br>'+esc(h.number)+'<br>'+esc(date(h.date))+'</div></div></div>'+ (d.client||d.phone?'<p style="margin-bottom:12px">Cliente: '+esc(d.client||'—')+(d.phone?' · '+esc(d.phone):'')+'</p>':'')+'<table><thead><tr><th>Produto / descrição</th><th>Quantidade</th><th>Unitário</th><th>Subtotal</th></tr></thead><tbody>'+d.items.map(i=>'<tr><td><b>'+esc(i.name)+'</b><br>'+esc(i.desc)+(i.prazo?'<br>Prazo: '+esc(i.prazo):'')+(i.notes?'<br>'+esc(i.notes):'')+'</td><td>'+esc(qtyText(i))+'</td><td>'+esc(i.exact?money(i.unit):'—')+'</td><td>'+money(i.total)+'</td></tr>').join('')+'</tbody></table><div class="r" style="margin-top:20px">Subtotal: '+money(t.sub)+(t.disc?'<br>Desconto: − '+money(t.disc):'')+(t.fee?'<br>Taxa: '+money(t.fee):'')+'<h2 style="margin:10px 0">Total: '+money(t.total)+'</h2></div>'+(d.note?'<p>Observação: '+esc(d.note)+'</p>':'')+'<p style="margin-top:35px">Agradecemos pela preferência!</p>';
+ window.print();
+}
+function renderHistory(){
+ $('#app').innerHTML='<div class="panel"><div class="titleline row spread wrap"><div><h1>Histórico de orçamentos</h1><p class="muted">Valores registrados no momento da emissão. Reajustes da tabela não alteram pedidos antigos.</p></div>'+button('＋ Novo orçamento','new','primary')+'</div><div class="box"><label class="field">Buscar por cliente, número ou produto<input type="search" id="hist-search" value="'+esc(histQuery)+'" placeholder="Buscar orçamento"></label><div id="hist-list" style="margin-top:15px"></div></div>'+(state.legacy.length?'<div class="box" style="margin-top:17px"><h2>Históricos importados da versão anterior</h2><p class="banner" style="margin:9px 0">Estes registros antigos não contêm todas as informações necessárias para reproduzir os itens. Totais registrados preservados; confirme os dados antes de emitir.</p><div class="tablewrap"><table><thead><tr><th>Número</th><th>Cliente</th><th>Total registrado</th></tr></thead><tbody>'+state.legacy.map(h=>'<tr><td>'+esc(h.n??'—')+'</td><td>'+esc(h.cli??'—')+'</td><td>'+esc(typeof h.tot==='number'?money(cents(h.tot)):'—')+'</td></tr>').join('')+'</tbody></table></div></div>':'')+'</div>';
+ historyList();
+}
+function historyList(){
+ let q=norm(histQuery),hs=state.history.filter(h=>norm([h.number,h.draft.client,h.draft.phone,...h.draft.items.map(i=>i.name)].join(' ')).includes(q));
+ $('#hist-list').innerHTML=hs.length?'<div class="tablewrap"><table><thead><tr><th>Orçamento / data</th><th>Cliente</th><th>Itens</th><th>Total</th><th></th></tr></thead><tbody>'+hs.map(h=>'<tr><td><b>'+esc(h.number)+'</b><br><small>'+esc(date(h.date))+'</small></td><td>'+esc(h.draft.client||'Sem nome')+'</td><td>'+h.draft.items.length+'</td><td><b>'+money(h.total)+'</b></td><td>'+button('Abrir','history-open','sm','data-id="'+esc(h.id)+'"')+'</td></tr>').join('')+'</tbody></table></div>':'<div class="empty"><strong>Nenhum orçamento encontrado</strong>Salve um orçamento válido ou use Copiar para WhatsApp para criar o primeiro registro.</div>';
+}
+function openHistory(h){
+ modal('Orçamento '+h.number,'<p class="small">'+esc(date(h.date))+' · '+esc(h.draft.client||'Sem nome')+'</p><div class="stack">'+h.draft.items.map(i=>'<div class="box"><b>'+esc(i.name)+'</b><p class="muted">'+esc(i.desc)+'</p><div class="row spread"><span>'+esc(qtyText(i))+'</span><b>'+money(i.total)+'</b></div></div>').join('')+'</div><div class="quote-preview"><b>'+money(h.total)+'</b><span>Total registrado</span></div>',button('Duplicar / revisar','history-dup','','data-id="'+esc(h.id)+'"')+button('Imprimir','history-print','','data-id="'+esc(h.id)+'"')+button('Copiar WhatsApp','history-copy','primary','data-id="'+esc(h.id)+'"'));
+}
+function renderAdmin(){
+ $('#app').innerHTML='<div class="panel"><div class="titleline row spread wrap"><div><h1>Tabela de preços</h1><p class="muted">'+state.catalog.prods.filter(p=>!p.archived).length+' produtos ativos · Alterações neste computador</p></div>'+button('＋ Novo produto','new-product','primary')+'</div><div class="admin-grid"><div class="box admin-card"><h2>Conferência de preços</h2><p>Veja divergências e regras que precisam ser confirmadas.</p>'+button('Revisar tabela','review','full')+'</div><div class="box admin-card"><h2>Planilha de preços</h2><p>Atualize os valores em lote pelo CSV, que abre no Excel.</p><div class="row wrap">'+button('Baixar CSV','export-csv','sm')+button('Importar CSV','import-csv','sm')+'</div></div><div class="box admin-card"><h2>Backup completo</h2><p>Guarde catálogo, favoritos, rascunho e histórico.</p><div class="row wrap">'+button('Exportar JSON','backup','sm')+button('Restaurar','restore','sm')+'</div></div></div>'+
+ (!storageOK?'<div class="banner err" style="margin-bottom:14px">'+esc(storageMsg)+' '+button('Exportar emergência','raw-backup','sm')+'</div>':'')+
+ (!state.review.p33?'<div class="banner row spread wrap" style="margin-bottom:15px"><div><b>Troféus de MDF precisam de conferência</b><br>21 opções têm diferença de R$ 20,00 em relação à tabela enviada anteriormente.</div>'+button('Conferir valores','review','sm')+'</div>':'')+
+ '<div class="box"><div class="row spread wrap"><label class="field grow">Filtrar catálogo<input id="admin-search" type="search" value="'+esc(adminQuery)+'" placeholder="Produto ou categoria"></label>'+ (undoData?button('Desfazer última edição','undo','sm'):'')+'</div><div id="admin-list" style="margin-top:15px"></div></div><p class="footnote">Use este painel apenas com a equipe autorizada. O HTML é local e não tem controle de acesso por funcionário. Para trabalhar em mais de um computador, exporte e distribua a tabela de preços; o histórico não é sincronizado.</p>'+(state.audit.length?'<details class="box"><summary>Alterações recentes ('+state.audit.length+')</summary><div class="stack" style="margin-top:10px">'+state.audit.slice(0,25).map(a=>'<p class="small">'+esc(date(a.date)+' · '+a.text)+'</p>').join('')+'</div></details>':'')+'</div>';
+ adminList();
+}
+function adminList(){
+ let a=state.catalog.prods.filter(p=>norm([p.n,p.c,p.mat].join(' ')).includes(norm(adminQuery)));
+ $('#admin-list').innerHTML=a.length?'<div class="tablewrap"><table><thead><tr><th>Produto</th><th>Categoria</th><th>Tipo</th><th>Opções</th><th></th></tr></thead><tbody>'+a.map(p=>'<tr><td><b>'+esc(p.n)+'</b> '+(p.archived?'<span class="badge">Arquivado</span>':'')+(reviewText[p.id]&&!state.review[p.id]?'<span class="badge warn">Conferir</span>':'')+'</td><td>'+esc(p.c)+'</td><td>'+esc({tier:'Faixas',m2:'m²',fixed:'Preço fixo'}[p.t])+'</td><td>'+optionList(p).length+'</td><td><div class="row">'+button('Editar','edit-product','sm','data-id="'+esc(p.id)+'"')+button(p.archived?'Reativar':'Arquivar','archive-product','ghost sm','data-id="'+esc(p.id)+'"')+'</div></td></tr>').join('')+'</tbody></table></div>':'<div class="empty">Nenhum produto nesse filtro.</div>';
+}
+function reviewModal(){
+ const p=findP('p33');let current=p?.opts||[],target=[45,55,60,50,60,75,58,75,90,75,95,115,100,130,165,140,180,230,210,270,340],canUse=p&&current.length===21&&current.every((o,i)=>o[0]===BASE.prods.find(x=>x.id==='p33').opts[i][0]);
+ modal('Conferir regras e preços','<p class="small">Escolha os valores vigentes. A tabela comparativa é de 09/12/2026 e não é aplicada automaticamente.</p><h3>Troféu em MDF</h3>'+(state.review.p33?'<span class="badge good">Tabela já confirmada</span>':'')+(p?'<div class="tablewrap"><table><thead><tr><th>Modelo</th><th>Atual</th><th>Referência</th></tr></thead><tbody>'+current.map((o,i)=>'<tr><td>'+esc(o[0])+'</td><td>'+esc(o[1]==null?'Consultar':money(cents(o[1])))+'</td><td>'+esc(canUse?money(cents(target[i])):'Conferir manualmente')+'</td></tr>').join('')+'</tbody></table></div><div class="row wrap">'+button('Confirmar valores atuais','confirm-review','','data-id="p33"')+(canUse?button('Aplicar valores da referência','apply-trophy','primary'):'')+'</div>':'<p>Produto ausente.</p>')+'<hr style="border:0;border-top:1px solid #e5e4e9"><h3>Outras divergências</h3>'+['p44','p48'].map(id=>'<div class="box"><b>'+esc(findP(id)?.n||id)+'</b><p class="small">'+esc(reviewText[id])+'</p><div class="row wrap" style="margin-top:8px">'+button('Editar produto','edit-product','sm','data-id="'+id+'"')+button(state.review[id]?'Conferido':'Confirmar cadastro','confirm-review','sm','data-id="'+id+'"')+'</div></div>').join(''),button('Fechar','close'));
+}
+function audit(text){state.audit.unshift({date:stamp(),text});state.audit=state.audit.slice(0,300)}
+function beforeCatalog(){undoData={catalog:clone(state.catalog),review:clone(state.review)}}
+function adminSave(text){audit(text);persist();closeModal();render();notify('Tabela atualizada. Orçamentos anteriores preservados.')}
+function productEditor(p){
+ const draft=clone(p||{id:'p-'+uid(),n:'',c:'Balcão',t:'fixed',opts:[['Padrão',null]],d:'',mat:'',prazo:'',obs:'',un:''});
+ activeEditor={admin:true,p:draft,isNew:!p};
+ modal(p?'Editar produto':'Novo produto',field('Nome',input('prod-name',draft.n))+
+ '<div class="cols">'+field('Categoria','<input id="prod-cat" list="cats" value="'+esc(draft.c)+'"><datalist id="cats">'+state.catalog.cats.map(c=>'<option value="'+esc(c)+'">').join('')+'</datalist>')+field('Tipo de cálculo','<select id="prod-type" '+(p?'disabled':'')+'>'+Object.entries({fixed:'Preço fixo por unidade / pacote',tier:'Faixa de quantidade',m2:'Preço por m²'}).map(([v,n])=>opt(v,n,draft.t)).join('')+'</select>')+'</div>'+
+ '<div class="cols">'+field('Material',input('prod-mat',draft.mat||''))+field('Prazo',input('prod-prazo',draft.prazo||''))+'</div>'+field('Descrição',input('prod-desc',draft.d||''))+field('Aviso interno',input('prod-obs',draft.obs||''))+'<div id="prod-price-area"></div><div class="cols">'+field('Quantidade mínima',input('prod-minq',draft.minq||'','inputmode="numeric" placeholder="Sem mínimo"'))+field('Valor mínimo (R$)',input('prod-min',fmt(draft.min),'inputmode="decimal" placeholder="Sem mínimo"'))+'</div>'+field('Unidade (opcional)',input('prod-un',draft.un||'','placeholder="Ex.: pacote"'))+'<div class="small">Os preços já usados nos orçamentos continuam registrados. Campo de preço vazio significa consultar.</div><div id="prod-error" class="banner err" hidden></div>',button('Cancelar','close')+button('Salvar produto','product-save','primary'));
+ renderProductPrices();
+}
+function renderProductPrices(){
+ let p=activeEditor.p,html='';
+ if(p.t==='tier'){
+  let labels=p.v||['Preço unitário'];html='<div class="tablewrap"><table><thead><tr><th>Quantidade inicial</th>'+labels.map(l=>'<th>'+esc(l)+'</th>').join('')+'<th></th></tr></thead><tbody>'+p.tiers.map((r,i)=>'<tr><td><input class="text" data-price-row="'+i+'" data-price-col="0" value="'+r[0]+'"></td>'+r.slice(1).map((v,j)=>'<td><input class="text" data-price-row="'+i+'" data-price-col="'+(j+1)+'" value="'+esc(fmt(v))+'" inputmode="decimal" placeholder="Consultar"></td>').join('')+'<td>'+button('×','price-remove','sm danger','data-row="'+i+'"')+'</td></tr>').join('')+'</tbody></table></div>';
+ }else html='<div class="tablewrap"><table><thead><tr><th>Opção</th><th>Preço '+(p.t==='m2'?'por m²':'(R$)')+'</th><th></th></tr></thead><tbody>'+p.opts.map((r,i)=>'<tr><td><input class="text" data-price-row="'+i+'" data-price-col="0" value="'+esc(r[0])+'"></td><td><input class="text" data-price-row="'+i+'" data-price-col="1" value="'+esc(fmt(r[1]))+'" inputmode="decimal" placeholder="Consultar" '+(p.thr?'disabled':'')+'></td><td>'+button('×','price-remove','sm danger','data-row="'+i+'" '+(p.thr?'disabled':''))+'</td></tr>').join('')+'</tbody></table></div>';
+ html+=p.thr?'':button('＋ '+(p.t==='tier'?'Faixa':'Opção'),'price-add','sm','style="margin-top:8px"');
+ if(p.thr)html+='<div class="banner" style="margin-top:10px">Tarifas por área</div><div class="cols" style="margin-top:10px">'+field('Limite (m²)',input('prod-thr-limit',fmt(p.thr[0])))+field('Regra na igualdade','<select id="prod-thr-bound">'+opt('','Consultar',p.thr[3]||'')+opt('above','Tarifa acima',p.thr[3])+opt('below','Tarifa abaixo',p.thr[3])+'</select>')+field('Preço acima (R$/m²)',input('prod-thr-high',fmt(p.thr[1])))+field('Preço abaixo (R$/m²)',input('prod-thr-low',fmt(p.thr[2])))+'</div>';
+ if(p.adds?.length)html+='<div class="stack" style="margin-top:10px">'+p.adds.map((a,i)=>field('Adicional: '+esc(a[0]),input('prod-extra-'+i,fmt(a[1])))).join('')+'</div>';
+ if(p.pct)html+=field('Acréscimo percentual: '+esc(p.pct[0]),input('prod-pct',fmt(p.pct[1])));
+ $('#prod-price-area').innerHTML=html;
+}
+function readPrices(){
+ let p=activeEditor.p,rows=p.t==='tier'?p.tiers:p.opts;
+ for(const el of $$('[data-price-row]')){
+  let i=+el.dataset.priceRow,j=+el.dataset.priceCol;if(j===0){rows[i][j]=p.t==='tier'?integer(el.value):el.value.trim();if(rows[i][j]===null||rows[i][j]==='')throw Error('Preencha todas as opções e quantidades.')}
+  else{if(el.disabled)continue;let v=el.value.trim();let a=v===''?null:num(v,true);if(v!==''&&a===null)throw Error('Preço inválido na linha '+(i+1)+'.');rows[i][j]=a===null?null:cents(a)/100}
+ }
+ if(p.thr){let v=['prod-thr-limit','prod-thr-high','prod-thr-low'].map(x=>num($('#'+x).value,true));if(v[0]===null||v[0]<=0||v.slice(1).some(x=>x===null))throw Error('Informe limite positivo e tarifas válidas.');p.thr=[v[0],cents(v[1])/100,cents(v[2])/100,$('#prod-thr-bound').value];p.opts[0][1]=p.thr[1]}
+ for(let i=0;i<(p.adds||[]).length;i++){let x=num($('#prod-extra-'+i).value,true);if(x===null)throw Error('Adicional inválido.');p.adds[i][1]=cents(x)/100}
+ if(p.pct){let x=num($('#prod-pct').value);if(x===null)throw Error('Percentual inválido.');p.pct[1]=x}
+ return p;
+}
+function saveProduct(){
+ try{let p=readPrices();let e=activeEditor;p.n=$('#prod-name').value.trim();p.c=$('#prod-cat').value.trim();p.mat=$('#prod-mat').value.trim();p.prazo=$('#prod-prazo').value.trim();p.d=$('#prod-desc').value.trim();p.obs=$('#prod-obs').value.trim();p.un=$('#prod-un').value.trim();
+ let q=$('#prod-minq').value.trim(),m=$('#prod-min').value.trim();if(q&&!integer(q))throw Error('Quantidade mínima inválida.');if(m&&num(m,true)===null)throw Error('Valor mínimo inválido.');p.minq=q?integer(q):undefined;p.min=m?cents(num(m,true))/100:undefined;
+ if(!p.n||!p.c)throw Error('Informe nome e categoria.');if(p.t==='tier'){p.tiers.sort((a,b)=>a[0]-b[0]);if(new Set(p.tiers.map(r=>r[0])).size!==p.tiers.length)throw Error('Faixas de quantidade repetidas.')}
+ else if(new Set(p.opts.map(r=>norm(r[0]))).size!==p.opts.length)throw Error('Opções repetidas.');
+ if(!validCatalog({cats:[p.c],prods:[p]}))throw Error('Revise as opções e preços.');beforeCatalog();
+ let i=state.catalog.prods.findIndex(x=>x.id===p.id);if(i<0)state.catalog.prods.push(p);else state.catalog.prods[i]=p;
+ if(!state.catalog.cats.includes(p.c))state.catalog.cats.push(p.c);
+ adminSave((e.isNew?'Novo produto: ':'Produto editado: ')+p.n);
+ }catch(e){let el=$('#prod-error');if(el){el.hidden=false;el.textContent=e.message}else notify(e.message)}
+}
+function download(name,content,mime='application/json'){let blob=new Blob([content],{type:mime}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000)}
+function backup(){download('Maxicopy_Backup_'+new Date().toISOString().slice(0,10)+'.json',JSON.stringify(state,null,2))}
+function priceRows(catalog){
+ const R=[];
+ for(const p of catalog.prods){
+  if(p.thr){R.push({id:p.id,ref:'thr:above',name:p.n,opt:'Acima de '+p.thr[0]+' m²',price:p.thr[1],index:1,field:'thr',key:'thr:above'});R.push({id:p.id,ref:'thr:below',name:p.n,opt:'Abaixo de '+p.thr[0]+' m²',price:p.thr[2],index:2,field:'thr',key:'thr:below'});continue}
+  if(p.t==='tier'){for(let a=0;a<p.tiers.length;a++){const row=p.tiers[a];for(let b=1;b<row.length;b++){let label=(p.v||['Único'])[b-1],ref='tier:'+row[0]+':'+label;R.push({id:p.id,ref,name:p.n,opt:row[0]+'+ · '+label,price:row[b],field:'tiers',index:a,col:b})}}}
+  else{p.opts.forEach((o,i)=>R.push({id:p.id,ref:'opt:'+o[0],name:p.n,opt:o[0],price:o[1],field:'opts',index:i,col:1}))}
+ }
+ return R;
+}
+function csvCell(x){let s=String(x??'');if(/^[=+@-]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'}
+function exportCSV(){
+ const rows=priceRows(state.catalog);download('Maxicopy_Tabela_de_Precos.csv','\ufeff'+[['ID','Referencia','Produto','Opcao','Preco'],...rows.map(r=>[r.id,r.ref,r.name,r.opt,fmt(r.price)])].map(r=>r.map(csvCell).join(';')).join('\r\n'),'text/csv;charset=utf-8');
+}
+function parseCSV(text){
+ text=text.replace(/^\ufeff/,'');let delim=text.split(/\r?\n/)[0].includes(';')?';':',';
+ const rows=[];let row=[],cell='',quoted=false;
+ for(let i=0;i<text.length;i++){
+  let c=text[i];if(quoted){if(c==='"'&&text[i+1]==='"'){cell+='"';i++}else if(c==='"')quoted=false;else cell+=c;continue}
+  if(c==='"'&&cell===''){quoted=true;continue}
+  if(c===delim){row.push(cell);cell='';continue}
+  if(c==='\n'||c==='\r'){if(c==='\r'&&text[i+1]==='\n')i++;row.push(cell);if(row.some(x=>x.trim()))rows.push(row);row=[];cell='';continue}
+  cell+=c;
+ }
+ if(quoted)throw Error('CSV contém aspas sem fechamento.');row.push(cell);if(row.some(x=>x.trim()))rows.push(row);return rows;
+}
+function previewCSV(text){
+ let rows=parseCSV(text);if(rows.length<2)throw Error('Planilha vazia.');
+ let hdr=rows.shift().map(x=>norm(x.trim())),idc=hdr.indexOf('id'),refc=hdr.indexOf('referencia'),pc=hdr.indexOf('preco');
+ if(idc<0||refc<0||pc<0)throw Error('Use o modelo CSV exportado por este sistema e mantenha ID, Referencia e Preco.');
+ let current=priceRows(state.catalog),map=new Map(current.map(x=>[JSON.stringify([x.id,x.ref]),x])),seen=new Set(),changes=[],errors=[],duplicates=new Set();
+ rows.forEach((row,i)=>{
+  let k=JSON.stringify([row[idc],row[refc]]),r=map.get(k);
+  if(seen.has(k)){errors.push('Linha '+(i+2)+': referência duplicada.');duplicates.add(k);return}seen.add(k);
+  if(!r){errors.push('Linha '+(i+2)+': ID ou referência não corresponde ao catálogo.');return}
+  if(row.length!==hdr.length){errors.push('Linha '+(i+2)+': quantidade de colunas incorreta.');return}
+  let txt=(row[pc]??'').trim(),v=txt===''?null:num(txt,true);if(txt!==''&&v===null||v===null&&r.field==='thr'){errors.push('Linha '+(i+2)+': preço inválido ou tarifa obrigatória.');return}
+  if(v!==null)v=cents(v)/100;
+  if(v!==r.price)changes.push({...r,key:k,newPrice:v});
+ });
+ changes=changes.filter(c=>!duplicates.has(c.key));csvReview={changes,errors};
+ modal('Prévia da importação', '<div class="info">'+changes.length+' preço(s) diferente(s). '+errors.length+' linha(s) com problema serão ignoradas. Marque somente os valores aprovados.</div>'+(errors.length?'<details><summary>'+errors.length+' problemas detectados</summary><div class="stack" style="margin-top:10px">'+errors.slice(0,100).map(e=>'<p class="small">'+esc(e)+'</p>').join('')+'</div></details>':'')+(changes.length?'<div class="tablewrap"><table><thead><tr><th>Aplicar</th><th>Produto / opção</th><th>Antes</th><th>Depois</th></tr></thead><tbody>'+changes.map((r,i)=>'<tr><td><input type="checkbox" class="csv-check" value="'+i+'" checked aria-label="Aplicar alteração"></td><td>'+esc(r.name)+'<br><small>'+esc(r.opt)+'</small></td><td>'+esc(r.price===null?'Consultar':money(cents(r.price)))+'</td><td><b>'+esc(r.newPrice===null?'Consultar':money(cents(r.newPrice)))+'</b></td></tr>').join('')+'</tbody></table></div>':'<div class="empty">Nenhum preço para alterar.</div>'),button('Cancelar','close')+(changes.length?button('Aplicar marcados','apply-csv','primary'):''));
+}
+function chooseFile(kind,accept){let f=document.createElement('input');f.type='file';f.accept=accept;f.addEventListener('change',async()=>{if(!f.files[0])return;try{if(f.files[0].size>25000000)throw Error('Arquivo excede 25 MB.');const txt=await f.files[0].text();if(kind==='csv')previewCSV(txt);else restorePreview(txt)}catch(e){notify('Arquivo não importado: '+e.message)}},{once:true});f.click()}
+let restoreData=null;
+function restorePreview(txt){
+ let parsed=JSON.parse(txt);
+ if(parsed.v===2){if(!validateState(parsed))throw Error('Backup inválido ou incompatível.');restoreData=parsed}
+ else if(parsed.DB&&validCatalog(parsed.DB)){
+  let s=initial();s.catalog=clone(parsed.DB);s.favorites=Array.isArray(parsed.FAV)?parsed.FAV.filter(x=>typeof x==='string'):[];s.legacy=Array.isArray(parsed.HIST)?parsed.HIST.filter(h=>h&&typeof h==='object'):[];restoreData=s
+ }else throw Error('Backup não reconhecido. Exporte JSON no sistema antigo ou nesta versão.');
+ modal('Restaurar dados','<div class="banner">Esta ação substituirá os dados desta versão no navegador. Um backup dos dados atuais será baixado antes da restauração.</div><p>'+restoreData.catalog.prods.length+' produtos · '+restoreData.history.length+' orçamentos completos · '+restoreData.legacy.length+' registros antigos</p>'+(restoreData.legacy.length?'<p class="small">Os históricos antigos manterão os totais registrados e os dados originais. Por falta de cópias dos preços de cada item, não serão reemitidos automaticamente.</p>':''),button('Cancelar','close')+button('Baixar backup e restaurar','restore-confirm','primary'));
+}
+function newDraft(){if(state.draft.items.length||state.draft.client||state.draft.phone||state.draft.note){if(!confirm('Iniciar outro atendimento? O rascunho atual será limpo. Orçamentos já salvos permanecerão no histórico.'))return}state.draft=emptyDraft();query='';category='Todas';limit=18;persist();closeModal();nav('search');notify('Novo atendimento iniciado.')}
+function onAction(e){
+ const el=e.target.closest('[data-action]');if(!el||el.disabled)return;const a=el.dataset.action,id=el.dataset.id;
+ if(a==='nav'){closeModal();nav(el.dataset.view)}
+ else if(a==='example'){query=el.dataset.q;category='Todas';limit=18;$('#search').value=query;renderFilters();renderResults();$('#search').focus()}
+ else if(a==='reset-search'){query='';limit=18;$('#search').value='';renderResults();$('#search').focus()}
+ else if(a==='filter'||a==='all-categories'){category=a==='filter'?el.dataset.cat:'Todas';limit=18;renderFilters();renderResults()}
+ else if(a==='more'){limit+=30;renderResults()}
+ else if(a==='fav'){state.favorites=state.favorites.includes(id)?state.favorites.filter(x=>x!==id):[...state.favorites,id];persist();renderResults()}
+ else if(['configure','quick-add','quick-copy'].includes(a)){
+  let x=resultCache[+el.dataset.index];if(!x)return;
+  if(a==='configure')openConfig(x.p,x.sel);
+  else if(a==='quick-add'){let r=calc(x.p,x.sel,state.review);if(r.status==='ok')addItem(x.p,x.sel);else openConfig(x.p,x.sel)}
+  else{let r=makeItem(x.p,x.sel,state.review);if(r.status==='ok'){clipboard(quickText(r));state.recent=[x.p.id,...state.recent.filter(i=>i!==x.p.id)].slice(0,20);persist()}else openConfig(x.p,x.sel)}
+ }else if(a==='close')closeModal();
+ else if(a==='cfg-refresh'){
+  if(!activeEditor||!activeEditor.itemId)return;
+  let ed=activeEditor,s=clone(readCfg()),p=findP(ed.p.id),old=optionList(ed.p).find(o=>o.id===s.o),next=p&&optionList(p).find(o=>o.label===old?.label);
+  if(!next){notify('A opção anterior foi retirada ou renomeada. Remova o item e pesquise a nova opção.');return}
+  if(!confirm('Usar o cadastro atual neste item? Você poderá conferir o novo valor antes de salvar.'))return;
+  s.o=next.id;s.manual='';s.reason='';s.adds=[];s.pct=false;openConfig(p,s,ed.itemId,null);
+ }else if(a==='config-add'||a==='config-copy'){
+  if(!activeEditor||activeEditor.admin)return;let ed=activeEditor,s=readCfg(),r=makeItem(ed.p,s,ed.review);
+  if(a==='config-add')addItem(ed.p,s,ed.review,ed.itemId);
+  else if(r.status==='ok')clipboard(quickText(r));else notify(r.error)
+ }else if(a==='edit-item'){
+  let i=state.draft.items.find(x=>x.id===id);if(i)openConfig(i.product,i.sel,i.id,i.review||!!state.review[i.pid]&&JSON.stringify(findP(i.pid))===JSON.stringify(i.product))
+ }else if(a==='remove'){state.draft.items=state.draft.items.filter(i=>i.id!==id);if(!state.draft.items.length){state.draft.discount='';state.draft.fee=''}persist();renderCart()}
+ else if(a==='new')newDraft();
+ else if(a==='cart-open')$('#cart')?.classList.add('mobile-open');
+ else if(a==='cart-close')$('#cart')?.classList.remove('mobile-open');
+ else if(['save','print','copy-quote'].includes(a)){
+  let h=archiveQuote();if(!h)return;
+  if(a==='save'){notify(storageOK?'Orçamento '+h.number+' registrado.':'Orçamento registrado nesta sessão. Faça backup.')}
+  if(a==='print')printQuote(h);if(a==='copy-quote')clipboard(quoteText(h));
+ }else if(a.startsWith('history-')){
+  let h=state.history.find(x=>x.id===id);if(!h)return;
+  if(a==='history-open')openHistory(h);
+  if(a==='history-print'){closeModal();printQuote(h)}
+  if(a==='history-copy')clipboard(quoteText(h));
+  if(a==='history-dup'){
+   if(state.draft.items.length&&!confirm('Substituir o rascunho atual pela cópia?'))return;
+   state.draft=clone(h.draft);state.draft.id=uid();query='';category='Todas';persist();closeModal();nav('search');notify('Cópia aberta com valores originais. Edite os itens se necessário.')
+  }
+ }else if(a==='help')modal('Como usar o sistema','<div class="stack"><div><b>1. Consultar</b><p>Digite o produto, a quantidade e a medida. Ex.: 5 canecas brancas personalizadas. Confira o modelo e use Copiar ou +.</p></div><div><b>2. Montar orçamento</b><p>Use Opções para ajustar quantidade, acabamento e medidas. Adicione ao carrinho e, se quiser, informe os dados do cliente.</p></div><div><b>3. Enviar ou salvar</b><p>Copie a mensagem para colar no WhatsApp ou use Imprimir / PDF. Cada orçamento emitido fica no Histórico com os preços da época.</p></div><div><b>4. Atualizar preços</b><p>Na aba Tabela de preços, edite um produto ou importe o CSV exportado pelo sistema. Confirme as divergências dos troféus e materiais.</p></div><div class="banner">O arquivo funciona offline. Dados são guardados apenas neste navegador e caminho do arquivo. Exporte JSON antes de mudar de computador, mover o HTML ou limpar os dados do navegador. Não use várias abas editando a mesma base.</div><div><b>Dados do sistema antigo</b><p>Exporte um backup JSON pelo Admin do HTML anterior e use Restaurar aqui. Registros antigos ficam disponíveis para consulta do total original.</p></div></div>',button('Entendi','close','primary'))
+ else if(a==='review')reviewModal()
+ else if(a==='confirm-review'){if(!confirm('Confirma que o cadastro atual de '+(findP(id)?.n||id)+' foi conferido?'))return;beforeCatalog();state.review[id]=true;adminSave('Cadastro conferido: '+findP(id)?.n)}
+ else if(a==='apply-trophy'){
+  if(!confirm('Aplicar os 21 valores absolutos da tabela de 09/12/2026 aos troféus de MDF?'))return;
+  const p=findP('p33'),b=BASE.prods.find(p=>p.id==='p33');
+  if(!p||p.opts.length!==21||!p.opts.every((o,i)=>o[0]===b.opts[i][0])){notify('As opções foram modificadas. Confira manualmente.');return}
+  beforeCatalog();p.opts=p.opts.map((o,i)=>[o[0],[45,55,60,50,60,75,58,75,90,75,95,115,100,130,165,140,180,230,210,270,340][i]]);state.review.p33=true;adminSave('Troféus de MDF: tabela de 09/12/2026 aplicada.')
+ }else if(a==='edit-product'||a==='new-product'){let p=a==='new-product'?null:findP(id);if(a==='edit-product'&&!p)return;productEditor(p)}
+ else if(a==='archive-product'){let p=findP(id);if(!p)return;if(!confirm((p.archived?'Reativar':'Arquivar')+' '+p.n+'? Os orçamentos anteriores serão mantidos.'))return;beforeCatalog();p.archived=!p.archived;adminSave('Produto '+(p.archived?'arquivado: ':'reativado: ')+p.n)}
+ else if(a==='price-add'||a==='price-remove'){
+  try{let p=readPrices(),rows=p.t==='tier'?p.tiers:p.opts;if(a==='price-remove'){if(rows.length<=1)throw Error('Mantenha ao menos uma opção.');rows.splice(+el.dataset.row,1)}else rows.push(p.t==='tier'?[Math.max(...rows.map(r=>r[0]))+1,...Array(p.v?.length||1).fill(null)]:['Nova opção',null]);renderProductPrices()}catch(e){notify(e.message)}
+ }else if(a==='product-save')saveProduct()
+ else if(a==='export-csv')exportCSV()
+ else if(a==='import-csv')chooseFile('csv','.csv,text/csv')
+ else if(a==='apply-csv'){
+  let selected=$$('.csv-check:checked').map(x=>csvReview.changes[+x.value]);if(!selected.length){notify('Marque ao menos uma alteração.');return}
+  beforeCatalog();backup();
+  for(const r of selected){let p=findP(r.id);if(r.field==='thr'){p.thr[r.index]=r.newPrice;p.opts[0][1]=p.thr[1]}else p[r.field][r.index][r.col]=r.newPrice}
+  adminSave('CSV: '+selected.length+' preço(s) atualizado(s).');
+ }else if(a==='backup')backup()
+ else if(a==='raw-backup'){download('Maxicopy_Emergencia.json',loadedRaw||JSON.stringify(state))}
+ else if(a==='restore')chooseFile('json','.json,application/json')
+ else if(a==='restore-confirm'){
+  if(!restoreData)return;if(corruptStorage&&loadedRaw)download('Maxicopy_Emergencia.json',loadedRaw);else backup();let prev=state,wasCorrupt=corruptStorage;state=clone(restoreData);conflict=false;corruptStorage=false;if(!persist()){state=prev;corruptStorage=wasCorrupt;notify('Restauração não gravada. Dados anteriores mantidos nesta sessão.');return}undoData=null;closeModal();query='';category='Todas';nav('admin');notify('Backup restaurado.')
+ }else if(a==='undo'){
+  if(!undoData||!confirm('Desfazer a última alteração no catálogo?'))return;
+  state.catalog=undoData.catalog;state.review=undoData.review;undoData=null;adminSave('Última alteração desfeita.')
+ }
+}
+document.addEventListener('click',onAction);
+document.addEventListener('input',e=>{
+ const el=e.target;
+ if(el.id==='search'){query=el.value;limit=18;renderResults()}
+ else if(el.id==='admin-search'){adminQuery=el.value;adminList()}
+ else if(el.id==='hist-search'){histQuery=el.value;historyList()}
+ else if(el.dataset.draft){state.draft[el.dataset.draft]=el.value;persist();renderCartSummary()}
+ else if(el.hasAttribute('data-config'))updateCfg()
+});
+document.addEventListener('change',e=>{
+ const el=e.target;if(el.hasAttribute('data-config'))updateCfg();
+ if(el.dataset.draft){state.draft[el.dataset.draft]=el.value;persist();renderCartSummary()}
+ if(el.id==='prod-type'&&activeEditor?.isNew){let p=activeEditor.p;p.t=el.value;if(p.t==='tier'){p.tiers=[[1,null]];delete p.opts}else{p.opts=[['Padrão',null]];delete p.tiers}renderProductPrices()}
+});
+$('#modal').addEventListener('close',()=>{activeEditor=null});
+document.addEventListener('keydown',e=>{
+ if($('#modal').open)return;
+ if(e.key==='/'&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName)){e.preventDefault();if(view!=='search')nav('search');$('#search')?.focus()}
+ if(e.key==='Enter'&&e.target.id==='search'&&resultCache.length===1){e.preventDefault();let x=resultCache[0];openConfig(x.p,x.sel)}
+});
+render();
+
+</script><script>
+(()=>{
+const P={os:'M6 3h12v18H6zM9 8h6M9 12h6M9 16h4',dash:'M4 4h6v8H4zM14 4h6v5h-6zM14 13h6v7h-6zM4 16h6v4H4z',search:'M11 4a7 7 0 100 14 7 7 0 000-14M16 16l4 4',products:'M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8',favs:'M12 4l2.500 5 5.500.800-4 3.900 1 5.500-5-2.600-5 2.600 1-5.500-4-3.900 5.500-.800z',history:'M12 7v5l3 2M4 12a8 8 0 108-8 8 8 0 00-6 3M5 3v5h5',admin:'M4 5h16v14H4zM4 10h16M10 10v9',settings:'M4 7h10M18 7h2M4 17h2M10 17h10M16 5v4M8 15v4',backup:'M12 4v11M7 10l5 5 5-5M5 20h14'};
+const ico=k=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+P[k]+'"/></svg>';
+const get=k=>{try{return localStorage.getItem(k)}catch{return null}},set=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
+let page='dash',hits={};try{hits=JSON.parse(get('maxicopy.consultas'))||{}}catch{}
+const root=document.documentElement;root.dataset.theme=get('maxicopy.tema')||'light';document.body.classList.toggle('mini',get('maxicopy.menu')==='1');
+const OS_ST=['A fazer','Fazendo','Pronto','Entregue'];
+let osFilter='abertas',osEdit=null;
+const osDay=(n=0)=>{const d=new Date();d.setDate(d.getDate()+n);return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
+const osBR=d=>d?d.split('-').reverse().join('/'):'—';
+const osNum=n=>String(n).padStart(2,'0');
+function osPage(){
+ const all=state.os||[],o=all.find(x=>x.id===osEdit)||{},open=x=>x.st!=='Entregue';
+ const F={abertas:['Pendentes',open],hoje:['Para hoje e atrasadas',x=>open(x)&&x.due&&x.due<=osDay()],semana:['Próximos 7 dias',x=>open(x)&&x.due&&x.due<=osDay(6)],feitas:['Entregues',x=>!open(x)],todas:['Todas',()=>true]};
+ const inp=(l,k,v,extra='')=>'<label class="field">'+l+'<input name="'+k+'" value="'+esc(v??'')+'" '+extra+'></label>';
+ let h='<form class="box stack" id="os-form" style="margin:14px 0"><h2>'+(o.id?'Editar OS nº '+osNum(o.n):'Nova OS')+'</h2><div class="cols">'
+ +inp('Cliente','client',o.client,'required')+inp('Contato','contact',o.contact)+inp('Atendente','who',o.who)+inp('Valor (R$)','value',o.value!=null?String(o.value).replace('.',','):'','inputmode="decimal"')
+ +inp('Data do pedido','date',o.date||osDay(),'type="date"')+inp('Entregar até','due',o.due,'type="date"')+'</div>'
+ +'<label class="field">Serviço<textarea name="service" required>'+esc(o.service||'')+'</textarea></label>'
+ +'<label><input type="checkbox" name="paid"'+(o.paid?' checked':'')+'> Pago</label><div class="row"><button class="btn primary">Salvar OS</button>'+(o.id?'<button type="button" class="btn" data-os="cancel">Cancelar</button>':'')+'</div></form>';
+ h+='<div class="filterbar">'+Object.entries(F).map(([k,[n,f]])=>'<button class="chip'+(k===osFilter?' on':'')+'" data-os="filter" data-k="'+k+'">'+n+' ('+all.filter(f).length+')</button>').join('')+'</div><div class="list">';
+ const rows=all.filter(F[osFilter][1]).sort((a,b)=>(a.due||'9999').localeCompare(b.due||'9999')||a.n-b.n);
+ h+=rows.map(x=>'<article class="box stack"><div class="row spread wrap"><h3>OS '+osNum(x.n)+' · '+esc(x.client)+'</h3><span class="badge '+(x.paid?'good':'warn')+'">'+(x.paid?'Pago':'Não pago')+'</span></div><div style="white-space:pre-wrap">'+esc(x.service)+'</div><small>Entrega: '+osBR(x.due)+(open(x)&&x.due&&x.due<osDay()?' <span class="badge red">Atrasada</span>':'')+' · Pedido: '+osBR(x.date)+(x.value!=null?' · '+money(x.value):'')+(x.contact?' · '+esc(x.contact):'')+(x.who?' · Atendente: '+esc(x.who):'')+'</small><div class="row wrap"><select class="text" style="width:auto" aria-label="Situação" data-os-st="'+x.id+'">'+OS_ST.map(t=>'<option'+(t===x.st?' selected':'')+'>'+t+'</option>').join('')+'</select><button class="btn sm" data-os="paid" data-id="'+x.id+'">'+(x.paid?'Desmarcar pago':'Marcar pago')+'</button><button class="btn sm" data-os="edit" data-id="'+x.id+'">Editar</button><button class="btn sm danger" data-os="del" data-id="'+x.id+'">Excluir</button></div></article>').join('')||'<div class="empty">Nenhuma OS aqui.</div>';
+ return h+'</div>';
+}
+document.addEventListener('submit',e=>{
+ if(e.target.id!=='os-form')return;e.preventDefault();
+ const d=Object.fromEntries(new FormData(e.target)),raw=d.value.replace(/[R$\s]/g,''),v=raw?Number(raw.includes(',')?raw.replace(/\./g,'').replace(',','.'):raw):null;
+ if(v!==null&&!(v>=0)){notify('Valor inválido.');return}
+ state.os=state.os||[];
+ let o=state.os.find(x=>x.id===osEdit);
+ if(!o){state.osSeq=(state.osSeq||0)+1;o={id:'os'+Date.now(),n:state.osSeq,st:'A fazer'};state.os.push(o)}
+ Object.assign(o,d,{value:v,paid:!!d.paid});
+ if(persist()){osEdit=null;render();notify('OS '+osNum(o.n)+' salva.')}
+});
+document.addEventListener('change',e=>{const id=e.target.dataset.osSt;if(!id)return;const o=state.os.find(x=>x.id===id);o.st=e.target.value;persist();render()});
+document.addEventListener('click',e=>{
+ const t=e.target.closest('[data-os]');if(!t)return;
+ const a=t.dataset.os,o=(state.os||[]).find(x=>x.id===t.dataset.id);
+ if(a==='filter')osFilter=t.dataset.k;
+ else if(a==='cancel')osEdit=null;
+ else if(a==='edit')osEdit=o.id;
+ else if(a==='paid'){o.paid=!o.paid;persist()}
+ else if(a==='del'){if(!confirm('Excluir a OS '+osNum(o.n)+'?'))return;state.os=state.os.filter(x=>x!==o);if(osEdit===o.id)osEdit=null;persist()}
+ render();if(a==='edit')scrollTo(0,0);
+});
+const names={dash:'Visão geral',os:'OS',search:'Consulta rápida',products:'Produtos',favs:'Favoritos',history:'Histórico de orçamentos',admin:'Tabela de preços',settings:'Configurações',backup:'Backup'};
+const nv=document.querySelector('header nav');
+nv.innerHTML=Object.entries(names).map(([k,n])=>'<button data-page="'+k+'" title="'+n+'">'+ico(k)+'<span>'+n+'</span></button>').join('');
+nv.insertAdjacentHTML('beforebegin','<button class="tool" id="fold" aria-label="Recolher menu">'+ico('settings')+'<span>Recolher menu</span></button>');
+const flip=()=>{const t=root.dataset.theme==='dark'?'light':'dark';root.dataset.theme=t;set('maxicopy.tema',t)};
+const base=render,list=(a,empty)=>a.join('')||'<p class="small">'+empty+'</p>';
+const box=(t,c)=>'<section class="box"><h2>'+t+'</h2>'+c+'</section>';
+const prodRow=(p,extra='')=>'<button class="row" data-find="'+esc(p.n)+'"><span>'+esc(p.n)+'</span><span class="small">'+extra+'</span></button>';
+render=function(){
+ const real=['search','history','admin'];
+ if(real.includes(view)&&!['dash','os','settings','backup'].includes(page)){base()}
+ else{
+  let h='<main class="page"><h1>'+names[page]+'</h1>';
+  if(page==='dash'){
+   const prods=state.catalog.prods.filter(p=>!p.archived),today=new Date().toDateString(),hoje=state.history.filter(x=>new Date(x.date).toDateString()===today);
+   h+='<button class="box row" data-page="search">Pesquisar produto ou montar orçamento ( / )</button><div class="kpis">'+[['Produtos cadastrados',prods.length],['Orçamentos hoje',hoje.length],['Valor dos orçamentos de hoje',money(hoje.reduce((a,x)=>a+x.total,0))]].map(([l,v])=>'<div class="box">'+l+'<b>'+v+'</b></div>').join('')+'</div><div class="cols">';
+   h+=box('Últimos orçamentos',list(state.history.slice().sort((a,b)=>b.date.localeCompare(a.date)).slice(0,5).map(x=>'<button class="row" data-action="history-open" data-id="'+esc(x.id)+'"><span>'+esc(x.draft.client||x.number)+'<br><small>'+date(x.date)+'</small></span><b>'+money(x.total)+'</b></button>'),'Nenhum orçamento emitido ainda.'));
+   h+=box('Mais consultados',list(Object.entries(hits).sort((a,b)=>b[1]-a[1]).map(([id,n])=>[findP(id),n]).filter(x=>x[0]).slice(0,5).map(([p,n])=>prodRow(p,n+'×')),'A contagem começa quando você abrir ou adicionar um produto.'));
+   h+=box('Favoritos',list(state.favorites.map(findP).filter(Boolean).slice(0,6).map(p=>prodRow(p)),'Marque a estrela de um produto para vê-lo aqui.'))+'</div>';
+  }else if(page==='os')h+=osPage();
+  else if(page==='settings')h+=box('Aparência','<p><button class="btn" data-theme-flip>Alternar tema claro e escuro</button></p>');
+  else h+=box('Cópia de segurança','<p class="small">Os dados ficam somente neste navegador. Baixe um backup com frequência.</p><p>'+button('Baixar backup','backup')+' '+button('Restaurar backup','restore','ghost')+'</p>');
+  $('#app').innerHTML=h+'</main>';
+ }
+ nv.querySelectorAll('button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));
+};
+function go(k){page=k;closeModal();
+ if(k==='favs'||k==='products'||k==='search'){query='';category=k==='favs'?'Favoritos':'Todas';limit=18;view='search'}
+ else if(k==='history'||k==='admin')view=k;else view='search';
+ render();if(k==='search')$('#search')?.focus()}
+const oldNav=nav;nav=v=>{page=v;oldNav(v)};
+const count=id=>{hits[id]=(hits[id]||0)+1;set('maxicopy.consultas',JSON.stringify(hits))};
+const oc=openConfig;openConfig=function(p,sel,itemId,...r){if(!itemId)count(p.id);return oc(p,sel,itemId??null,...r)};
+document.addEventListener('click',e=>{
+ const q=e.target.closest('[data-action="quick-add"]');if(q&&resultCache[+q.dataset.index])count(resultCache[+q.dataset.index].p.id);
+ const t=e.target.closest('[data-page],[data-find],[data-theme-flip],#fold');if(!t)return;
+ if(t.dataset.page)go(t.dataset.page);
+ else if(t.dataset.find){go('search');query=t.dataset.find;render()}
+ else if(t.id==='fold'){set('maxicopy.menu',document.body.classList.toggle('mini')?'1':'0')}
+ else flip();
+},true);
+document.addEventListener('keydown',e=>{if(e.key==='/'&&page!=='search'&&!$('#modal').open&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){e.preventDefault();go('search')}},true);
+render();
+})();
+</script></body></html>
